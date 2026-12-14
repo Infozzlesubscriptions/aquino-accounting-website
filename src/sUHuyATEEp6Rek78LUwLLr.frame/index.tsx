@@ -20,8 +20,10 @@ export default function Home(props: Props) {
       <HeroVideo videoSrc={videoSrc} />
 
       {/* What we do */}
-      <section id="services" className="bg-navy text-cream">
-        <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-28">
+      <section id="services" className="relative isolate overflow-hidden bg-navy text-cream">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-56 -top-56 -z-10 h-[620px] w-[620px] rounded-full border-[120px] border-sage/10" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-72 -left-64 -z-10 h-[560px] w-[560px] rounded-full bg-sage/5" />
+        <div className="relative mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-28">
           <div className="grid gap-6 md:grid-cols-[1.3fr_1fr] md:items-end md:gap-14">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sage">What we do</p>
@@ -46,27 +48,31 @@ export default function Home(props: Props) {
       </section>
 
       {/* Tailored to your mission / business */}
-      <section className="mx-auto max-w-[1320px] space-y-24 px-5 py-20 sm:px-8 lg:space-y-32 lg:py-28">
-        <Feature
-           image="/images/nonprofit-preview.jpg"
-           alt="Two people reviewing financial documents together"
-          title="Tailored to your mission"
-          link="Nonprofit Accounting & Form 990"
-          onLink={() => onNavigate?.('nonprofit')}
-        >
-          Education, mentoring, and youth-serving organizations are our specialty, wherever they are. Restricted funds tracked properly. A Form 990 that is a filing, not a fire drill.
-        </Feature>
-        <Feature
-          reverse
-           image="/images/business-preview.jpg"
-           alt="Small business owner reviewing financial information"
-          title="Tailored to your business"
-           link="Bookkeeping"
-           onLink={() => onNavigate?.('bookkeeping')}
-           linkReady={false}
-        >
-          The finance partner for your business, with the same care. Books, payroll, and taxes handled by people who know your business by name.
-        </Feature>
+      <section className="relative isolate overflow-hidden">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-56 top-12 -z-10 h-[600px] w-[600px] rounded-full bg-sage/10" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-60 -left-56 -z-10 h-[520px] w-[520px] rounded-full bg-tan/15" />
+        <div className="relative mx-auto max-w-[1320px] space-y-24 px-5 py-20 sm:px-8 lg:space-y-32 lg:py-28">
+          <Feature
+            image="/images/nonprofit-preview.jpg"
+            alt="Two people reviewing financial documents together"
+            title="Tailored to your mission"
+            link="Nonprofit Accounting & Form 990"
+            onLink={() => onNavigate?.('nonprofit')}
+          >
+            Education, mentoring, and youth-serving organizations are our specialty, wherever they are. Restricted funds tracked properly. A Form 990 that is a filing, not a fire drill.
+          </Feature>
+          <Feature
+            reverse
+            image="/images/business-preview.jpg"
+            alt="Small business owner reviewing financial information"
+            title="Tailored to your business"
+            link="Bookkeeping"
+            onLink={() => onNavigate?.('bookkeeping')}
+            linkReady={false}
+          >
+            The finance partner for your business, with the same care. Books, payroll, and taxes handled by people who know your business by name.
+          </Feature>
+        </div>
       </section>
 
       {/* Team */}

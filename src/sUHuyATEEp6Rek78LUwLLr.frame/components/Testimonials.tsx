@@ -16,7 +16,8 @@ export function Testimonials({ reviews, flagNames }: { reviews: Review[]; flagNa
 
   return (
     <section id="reviews" aria-labelledby="reviews-heading" className="relative overflow-hidden bg-tan-soft py-20 lg:py-28">
-
+      <div aria-hidden="true" className="pointer-events-none absolute -right-64 -top-72 h-[680px] w-[680px] rounded-full bg-cream/35" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-72 -left-56 h-[520px] w-[520px] rounded-full border-[100px] border-sage/15" />
       <div className="relative mx-auto max-w-[1320px] px-5 text-center sm:px-8">
         <h2 id="reviews-heading" className="font-serif text-4xl font-semibold tracking-tight text-navy sm:text-[44px]">
           What clients say

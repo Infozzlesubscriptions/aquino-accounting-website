@@ -15,25 +15,28 @@ export default function NonprofitForm990(props: Props) {
       <Header current="nonprofit" onNavigate={onNavigate} />
 
       {/* Hero */}
-      <section className="mx-auto grid max-w-[1320px] items-center gap-12 px-5 pb-20 pt-14 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pb-28 lg:pt-20">
-        <div>
-          <p className="text-[15px] font-semibold text-navy/70">
-            Nonprofit Accounting and Form 990 Preparation
-          </p>
-          <h1 className="mt-4 font-serif text-[42px] font-semibold leading-[1.06] tracking-tight text-navy sm:text-[56px]">
-            The financial storytellers behind your mission's work.
-          </h1>
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink/80">
-            We serve nonprofits across many sectors, all throughout the US. Education, mentoring, and youth services are where we do most of our work, and organizations in other sectors are just as welcome here. One team runs your full accounting cycle, from the daily transactions to the annual filing, so your books stay clean all year and filing season is simple.
-          </p>
+      <section className="relative isolate overflow-hidden">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-44 -top-48 -z-10 h-[520px] w-[520px] rounded-full bg-sage/15" />
+        <div className="mx-auto grid max-w-[1320px] items-center gap-12 px-5 pb-20 pt-14 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pb-28 lg:pt-20">
+          <div>
+            <p className="text-[15px] font-semibold text-navy/70">
+              Nonprofit Accounting and Form 990 Preparation
+            </p>
+            <h1 className="mt-4 font-serif text-[42px] font-semibold leading-[1.06] tracking-tight text-navy sm:text-[56px]">
+              The financial storytellers behind your mission's work.
+            </h1>
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink/80">
+              We serve nonprofits across many sectors, all throughout the US. Education, mentoring, and youth services are where we do most of our work, and organizations in other sectors are just as welcome here. One team runs your full accounting cycle, from the daily transactions to the annual filing, so your books stay clean all year and filing season is simple.
+            </p>
+          </div>
+          {showPhoto && (
+            <img
+              src="/images/nonprofit-preview.jpg"
+              alt="Two people reviewing financial documents together"
+              className="aspect-[4/3] w-full rounded-2xl border-[6px] border-tan object-cover"
+            />
+          )}
         </div>
-        {showPhoto && (
-          <img
-            src="/images/nonprofit-preview.jpg"
-            alt="Two people reviewing financial documents together"
-            className="aspect-[4/3] w-full rounded-2xl border-[6px] border-tan object-cover"
-          />
-        )}
       </section>
 
       {/* What we handle */}
@@ -65,8 +68,9 @@ export default function NonprofitForm990(props: Props) {
       </section>
 
       {/* Bundle */}
-      <section className="bg-sage-soft">
-        <div className="mx-auto max-w-4xl px-5 py-16 text-center sm:px-8 lg:py-20">
+      <section className="relative isolate overflow-hidden bg-sage-soft">
+        <div aria-hidden="true" className="pointer-events-none absolute -left-52 -top-48 -z-10 h-[500px] w-[500px] rounded-full border-[90px] border-cream/65" />
+        <div className="relative mx-auto max-w-4xl px-5 py-16 text-center sm:px-8 lg:py-20">
           <p className="font-serif text-3xl font-semibold text-navy sm:text-4xl">Bundle it, or start with one piece.</p>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-ink/80">
             Every service above can stand on its own or come together in one package. Plenty of organizations start with a single need, like audit prep or a financial review, and add the rest as they grow.
