@@ -42,7 +42,6 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--color-blush); o
   .hero-content { padding-top: 20px; padding-bottom: 20px; }
   .hero-headline { font-size: clamp(48px, 8.5svh, 64px); }
   .hero-lede { margin-top: 16px; }
-  .hero-spanish { margin-top: 12px; }
   .hero-bottom { margin-top: 20px; padding-top: 16px; }
 }
 

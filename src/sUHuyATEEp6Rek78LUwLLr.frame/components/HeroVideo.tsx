@@ -47,30 +47,22 @@ export function HeroVideo({ videoSrc }: { videoSrc: string }) {
             The finance partner for your mission.
           </h1>
           <p className="hero-lede mt-6 max-w-xl text-lg leading-relaxed text-cream/90 sm:text-xl">
-            Bookkeeping, payroll, tax, and advisory for nonprofits and small businesses, serving clients all throughout the US.
-          </p>
-          <p className="hero-spanish mt-5 max-w-xl border-l-2 border-sage pl-4 text-[15px] italic leading-relaxed text-cream/80" lang="es">
-            Atendemos a organizaciones sin fines de lucro en todo el país, con el mismo cuidado en español.
+            Bookkeeping, payroll, tax, and advisory for nonprofits and small businesses across the US.
           </p>
         </div>
 
         <div className="hero-bottom mt-10 flex flex-col gap-6 border-t border-cream/20 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-            <LetsChat size="lg" />
-            <div>
-              <p className="font-serif text-lg text-cream">Meet your accountant</p>
-              <p className="text-sm text-cream/70">Luz Aquino-Darezzi, IRS-licensed Enrolled Agent</p>
-            </div>
-          </div>
+          <LetsChat size="lg" className="self-start" />
 
-          <button
-            onClick={toggleSound}
-            disabled={!hasVideo}
-            className="inline-flex items-center gap-2.5 self-start whitespace-nowrap rounded-full border border-cream/40 bg-navy/40 px-4 py-2.5 text-sm font-medium text-cream backdrop-blur transition-colors duration-150 hover:border-cream hover:bg-navy/60 disabled:cursor-default disabled:opacity-70 sm:self-auto"
-          >
-            {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
-            {!hasVideo ? 'Welcome video coming soon' : muted ? 'Unmute to hear from Luz' : 'Mute video'}
-          </button>
+          {hasVideo && (
+            <button
+              onClick={toggleSound}
+              className="inline-flex items-center gap-2.5 self-start whitespace-nowrap rounded-full border border-cream/40 bg-navy/40 px-4 py-2.5 text-sm font-medium text-cream backdrop-blur transition-colors duration-150 hover:border-cream hover:bg-navy/60 sm:self-auto"
+            >
+              {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+              {muted ? 'Unmute to hear from Luz' : 'Mute video'}
+            </button>
+          )}
         </div>
       </div>
     </section>
