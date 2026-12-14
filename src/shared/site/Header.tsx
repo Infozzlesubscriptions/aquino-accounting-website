@@ -81,7 +81,9 @@ export function Header({ current, onNavigate }: Props) {
         </nav>
 
         <div className="flex items-center gap-3">
-          <LetsChat size="sm" className="hidden sm:inline-flex" />
+          <div className="hidden lg:block">
+            <LetsChat size="sm" />
+          </div>
           <button
             onClick={() => setMobile((m) => !m)}
              aria-label={mobile ? 'Close menu' : 'Open menu'}

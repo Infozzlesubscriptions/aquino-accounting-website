@@ -89,20 +89,34 @@ export default function Home(props: Props) {
       </section>
 
       {/* Security + AI */}
-      <section className="mx-auto grid max-w-[1320px] gap-14 px-5 py-20 sm:px-8 md:grid-cols-2 lg:gap-20 lg:py-28">
-        <div>
-          <Lock className="h-6 w-6 text-navy" />
-          <h2 className="mt-5 font-serif text-3xl font-semibold text-navy">Your data, protected</h2>
-          <p className="mt-4 leading-relaxed text-ink/80">
-            Security is led by Andrew, and it is built into how we work every day. Following IRS and FTC guidance, we maintain a written information security plan (WISP), use secure systems for every document, and treat your information like it was our own.
-          </p>
-        </div>
-        <div className="md:border-l md:border-sage md:pl-14 lg:pl-20">
-          <Sparkles className="h-6 w-6 text-navy" />
-          <h2 className="mt-5 font-serif text-3xl font-semibold text-navy">How we use AI</h2>
-          <p className="mt-4 leading-relaxed text-ink/80">
-            We use AI tools on our own secure systems to work faster and catch more. Your information is never entered into public AI services. A person reviews everything, and AI never authorizes a payment or files anything on your behalf.
-          </p>
+      <section className="bg-tan-soft/35 px-5 py-20 sm:px-8 lg:py-28">
+        <div className="mx-auto grid max-w-[1320px] gap-5 md:grid-cols-2 lg:gap-6">
+          <article className="relative isolate flex min-h-[390px] flex-col overflow-hidden rounded-[28px] bg-navy p-8 text-cream shadow-[0_16px_40px_rgba(22,50,74,0.1)] sm:p-10 lg:p-12">
+            <div aria-hidden="true" className="pointer-events-none absolute -right-28 -top-32 -z-10 h-80 w-80 rounded-full border-[70px] border-sage/10" />
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-sage/50 bg-sage/10">
+              <Lock aria-hidden="true" className="h-7 w-7 text-sage" />
+            </div>
+            <div className="mt-auto pt-14">
+              <h2 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">Your data, protected</h2>
+              <div aria-hidden="true" className="mt-5 h-1 w-12 rounded-full bg-sage" />
+              <p className="mt-6 max-w-[58ch] text-[15px] leading-[1.85] text-cream/85 sm:text-base">
+                Security is led by Andrew, and it is built into how we work every day. Following IRS and FTC guidance, we maintain a written information security plan (WISP), use secure systems for every document, and treat your information like it was our own.
+              </p>
+            </div>
+          </article>
+          <article className="relative isolate flex min-h-[390px] flex-col overflow-hidden rounded-[28px] border border-navy/10 bg-sage-soft p-8 text-navy shadow-[0_16px_40px_rgba(22,50,74,0.06)] sm:p-10 lg:p-12">
+            <div aria-hidden="true" className="pointer-events-none absolute -right-28 -top-32 -z-10 h-80 w-80 rounded-full border-[70px] border-cream/70" />
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-navy/15 bg-cream/70">
+              <Sparkles aria-hidden="true" className="h-7 w-7 text-navy" />
+            </div>
+            <div className="mt-auto pt-14">
+              <h2 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">How we use AI</h2>
+              <div aria-hidden="true" className="mt-5 h-1 w-12 rounded-full bg-[#718a70]" />
+              <p className="mt-6 max-w-[58ch] text-[15px] leading-[1.85] text-navy/85 sm:text-base">
+                We use AI tools on our own secure systems to work faster and catch more. Your information is never entered into public AI services. A person reviews everything, and AI never authorizes a payment or files anything on your behalf.
+              </p>
+            </div>
+          </article>
         </div>
       </section>
 
