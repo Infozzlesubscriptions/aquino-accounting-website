@@ -48,12 +48,12 @@ export default function Home(props: Props) {
       </section>
 
       {/* Team: portraits will be added once real photos are supplied. */}
-      <section id="team" aria-labelledby="team-heading" className="relative isolate overflow-hidden bg-[#f8f6ef] px-5 py-20 sm:px-8 lg:py-28">
+      <section id="team" aria-labelledby="team-heading" className="relative isolate overflow-hidden bg-navy px-5 py-20 sm:px-8 lg:py-28">
         <div aria-hidden="true" className="pointer-events-none absolute -right-56 -top-56 -z-10 h-[560px] w-[560px] rounded-full bg-sage/10" />
         <div className="mx-auto max-w-[1320px]">
           <div className="text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy/65">The people behind the numbers</p>
-            <h2 id="team-heading" className="mt-4 font-serif text-4xl font-semibold tracking-tight text-navy sm:text-[48px]">Meet the team</h2>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sage">The people behind the numbers</p>
+            <h2 id="team-heading" className="mt-4 font-serif text-4xl font-semibold tracking-tight text-cream sm:text-[48px]">Meet the team</h2>
           </div>
           <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-6">
             {TEAM.map((person) => (
@@ -69,18 +69,18 @@ export default function Home(props: Props) {
       </section>
 
       {/* What we do */}
-      <section id="services" className="relative isolate overflow-hidden bg-navy text-cream">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-56 -top-56 -z-10 h-[620px] w-[620px] rounded-full border-[120px] border-sage/10" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-72 -left-64 -z-10 h-[560px] w-[560px] rounded-full bg-sage/5" />
+      <section id="services" className="relative isolate overflow-hidden bg-[#f8f6ef] text-navy">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-56 -top-56 -z-10 h-[620px] w-[620px] rounded-full border-[120px] border-sage/15" />
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-72 -left-64 -z-10 h-[560px] w-[560px] rounded-full bg-sage/10" />
         <div className="relative mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-28">
           <div className="grid gap-6 md:grid-cols-[1.3fr_1fr] md:items-end md:gap-14">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sage">What we do</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy/65">What we do</p>
               <h2 className="mt-4 font-serif text-4xl font-semibold tracking-tight sm:text-[48px]">
                 A boutique firm, by design.
               </h2>
             </div>
-            <p className="max-w-md text-lg leading-relaxed text-cream/80">
+            <p className="max-w-md text-lg leading-relaxed text-ink/80">
               A small team, custom packages, and a finance partner who knows your name.
             </p>
           </div>
@@ -90,18 +90,18 @@ export default function Home(props: Props) {
               <ServiceRow key={rowIndex} row={row} rowIndex={rowIndex} onNavigate={onNavigate} />
             ))}
           </div>
-          <p className="mt-11 border-t border-cream/20 pt-7 font-serif text-xl text-cream/90">
+          <p className="mt-11 border-t border-navy/15 pt-7 font-serif text-xl text-navy/90">
             Every engagement is a custom package, built around what you actually need.
           </p>
         </div>
       </section>
 
-      {/* Tailored to your mission / business */}
-      <section className="relative isolate overflow-hidden">
+      {/* Tailored to your mission */}
+      <section className="relative isolate overflow-hidden bg-navy text-cream">
         <div aria-hidden="true" className="pointer-events-none absolute -right-56 top-12 -z-10 h-[600px] w-[600px] rounded-full bg-sage/10" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-60 -left-56 -z-10 h-[520px] w-[520px] rounded-full bg-tan/15" />
-        <div className="relative mx-auto max-w-[1320px] space-y-24 px-5 py-20 sm:px-8 lg:space-y-32 lg:py-28">
+        <div className="relative mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-28">
           <Feature
+            dark
             image="/images/nonprofit-preview.jpg"
             alt="Two people reviewing financial documents together"
             title="Tailored to your mission"
@@ -110,6 +110,13 @@ export default function Home(props: Props) {
           >
             Education, mentoring, and youth-serving organizations are our specialty, wherever they are. Restricted funds tracked properly. A Form 990 that is a filing, not a fire drill.
           </Feature>
+        </div>
+      </section>
+
+      {/* Tailored to your business */}
+      <section className="relative isolate overflow-hidden bg-[#f8f6ef]">
+        <div aria-hidden="true" className="pointer-events-none absolute -bottom-60 -left-56 -z-10 h-[520px] w-[520px] rounded-full bg-tan/15" />
+        <div className="relative mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-28">
           <Feature
             reverse
             image="/images/business-preview.jpg"
@@ -241,6 +248,7 @@ function Feature({
   onLink,
   linkReady = true,
   reverse,
+  dark = false,
   children,
 }: {
   image: string
@@ -250,6 +258,7 @@ function Feature({
   onLink: () => void
   linkReady?: boolean
   reverse?: boolean
+  dark?: boolean
   children: React.ReactNode
 }) {
   return (
@@ -258,12 +267,12 @@ function Feature({
          <img src={image} alt={alt} className="aspect-[4/3] w-full rounded-2xl border-[6px] border-tan object-cover" />
       </div>
       <div className={reverse ? 'md:order-1' : ''}>
-        <h2 className="font-serif text-4xl font-semibold tracking-tight text-navy">{title}</h2>
-        <p className="mt-5 text-lg leading-relaxed text-ink/80">{children}</p>
-         <button
-           onClick={onLink}
-           disabled={!linkReady}
-           className="mt-7 inline-flex items-center gap-1.5 font-medium text-navy underline decoration-sage decoration-2 underline-offset-4 transition-colors duration-150 hover:decoration-navy disabled:cursor-not-allowed disabled:opacity-60"
+         <h2 className={`font-serif text-4xl font-semibold tracking-tight ${dark ? 'text-cream' : 'text-navy'}`}>{title}</h2>
+         <p className={`mt-5 text-lg leading-relaxed ${dark ? 'text-cream/85' : 'text-ink/80'}`}>{children}</p>
+          <button
+            onClick={onLink}
+            disabled={!linkReady}
+            className={`mt-7 inline-flex items-center gap-1.5 font-medium underline decoration-sage decoration-2 underline-offset-4 transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-60 ${dark ? 'text-cream hover:decoration-cream' : 'text-navy hover:decoration-navy'}`}
          >
            {linkReady ? link : `${link} page in progress`} {linkReady && <ArrowUpRight className="h-4 w-4" />}
         </button>
