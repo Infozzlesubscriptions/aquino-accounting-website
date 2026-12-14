@@ -27,7 +27,7 @@ export default function Home(props: Props) {
           <div className="mt-10 grid items-start gap-10 lg:mt-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <div className="lg:sticky lg:top-28 lg:self-start">
               <img
-                src="/images/luz-portrait.jpg"
+                src="/images/luz-aquino-darezzi.png"
                 alt="Luz Aquino-Darezzi, owner of Aquino Accounting & Advising"
                 className="mx-auto h-auto w-full max-w-[550px] rounded-[28px]"
               />
