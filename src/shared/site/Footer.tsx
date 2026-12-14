@@ -1,6 +1,7 @@
 import React from 'react'
 import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone } from 'lucide-react'
 
+import { ContactForm } from './ContactForm'
 import { CONTACT, LOGO_NAVY, PageKey, SERVICES, SOCIAL } from './site'
 
 const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -11,7 +12,9 @@ const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
 
 export function Footer({ onNavigate }: { onNavigate?: (to: PageKey) => void }) {
   return (
-    <footer id="contact" className="bg-navy text-cream">
+    <>
+    <ContactForm />
+    <footer className="bg-navy text-cream">
       <div className="mx-auto grid max-w-[1320px] gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1.3fr_1fr_1fr]">
         <div className="space-y-5">
           <div className="inline-block rounded-xl bg-cream px-5 py-4">
@@ -83,5 +86,6 @@ export function Footer({ onNavigate }: { onNavigate?: (to: PageKey) => void }) {
         </div>
       </div>
     </footer>
+    </>
   )
 }

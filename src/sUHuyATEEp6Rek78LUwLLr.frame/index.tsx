@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { ArrowUpRight, Lock, Sparkles } from 'lucide-react'
+import { ArrowUpRight, Lock } from 'lucide-react'
 
 import { Header } from '../shared/site/Header'
 import { Footer } from '../shared/site/Footer'
@@ -113,7 +113,7 @@ export default function Home(props: Props) {
           <article className="relative isolate flex min-h-[390px] flex-col overflow-hidden rounded-[28px] border border-navy/10 bg-sage-soft p-8 text-navy shadow-[0_16px_40px_rgba(22,50,74,0.06)] sm:p-10 lg:p-12">
             <div aria-hidden="true" className="pointer-events-none absolute -right-28 -top-32 -z-10 h-80 w-80 rounded-full border-[70px] border-cream/70" />
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-navy/15 bg-cream/70">
-              <Sparkles aria-hidden="true" className="h-7 w-7 text-navy" />
+              <span aria-hidden="true" className="font-serif text-xl font-semibold tracking-tight">AI</span>
             </div>
             <div className="mt-auto pt-14">
               <h2 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">How we use AI</h2>
