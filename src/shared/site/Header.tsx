@@ -1,8 +1,9 @@
-import React, { useState } from 'react'
-import { ChevronDown, Menu, X } from 'lucide-react'
+import React, { useCallback, useState } from 'react'
+import { ChevronDown, Menu } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 
 import { LetsChat } from './LetsChat'
+import { MobileMenu } from './MobileMenu'
 import { LOGO_NAVY, PageKey, SERVICES } from './site'
 
 type Props = {
@@ -14,6 +15,7 @@ export function Header({ current, onNavigate }: Props) {
   const [open, setOpen] = useState(false)
   const [mobile, setMobile] = useState(false)
   const onService = current !== 'home'
+  const closeMobile = useCallback(() => setMobile(false), [])
 
   const go = (to: PageKey) => {
     setOpen(false)
@@ -84,42 +86,29 @@ export function Header({ current, onNavigate }: Props) {
           <div className="hidden lg:block">
             <LetsChat size="sm" />
           </div>
-          <button
-            onClick={() => setMobile((m) => !m)}
-             aria-label={mobile ? 'Close menu' : 'Open menu'}
-             aria-expanded={mobile}
-            className="rounded-lg p-2 text-navy hover:bg-navy/5 lg:hidden"
-          >
-            {mobile ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+            <button
+              onClick={() => setMobile(true)}
+              aria-label="Open menu"
+              aria-expanded={mobile}
+              aria-controls="mobile-navigation"
+              className="rounded-lg p-2 text-navy hover:bg-navy/5 lg:hidden"
+            >
+              <Menu className="h-6 w-6" />
+            </button>
         </div>
       </div>
 
       <AnimatePresence>
         {mobile && (
-          <motion.nav
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-            className="overflow-hidden border-t border-navy/10 bg-cream lg:hidden"
-          >
-            <div className="space-y-1 px-5 py-4">
-              <button onClick={() => go('home')} className="block w-full py-2 text-left font-medium text-navy">Home</button>
-              <p className="pt-3 text-sm text-muted">Services</p>
-              {SERVICES.map((s) => (
-                 <button key={s.key} onClick={() => s.ready && go(s.key)} disabled={!s.ready} className="flex w-full items-center justify-between py-2 text-left text-navy disabled:cursor-not-allowed disabled:opacity-60">
-                  {s.name}
-                  {!s.ready && <span className="text-xs text-muted">Coming soon</span>}
-                </button>
-               ))}
-                <button onClick={() => goToSection('about')} className="block w-full py-2 text-left font-medium text-navy">About</button>
-               <button onClick={() => goToSection('contact')} className="block w-full py-2 text-left font-medium text-navy">Contact</button>
-              <div className="pt-4">
-                <LetsChat className="w-full justify-center" />
-              </div>
-            </div>
-          </motion.nav>
+          <MobileMenu
+            onClose={closeMobile}
+            onHome={() => {
+              go('home')
+              if (current === 'home') window.scrollTo({ top: 0, behavior: 'smooth' })
+            }}
+            onNavigate={go}
+            onSection={goToSection}
+          />
         )}
       </AnimatePresence>
     </header>
