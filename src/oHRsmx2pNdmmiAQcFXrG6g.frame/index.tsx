@@ -1,0 +1,134 @@
+import React from 'react'
+
+import { Header } from '../shared/site/Header'
+import { Footer } from '../shared/site/Footer'
+import { LetsChat } from '../shared/site/LetsChat'
+import { PageKey } from '../shared/site/site'
+
+type Props = Partial<typeof args> & { onNavigate?: (to: PageKey) => void }
+
+export default function NonprofitForm990(props: Props) {
+  const { showPhoto, onNavigate } = { ...args, ...props }
+
+  return (
+    <div className="min-h-full bg-cream text-ink">
+      <Header current="nonprofit" onNavigate={onNavigate} />
+
+      {/* Hero */}
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-14 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pb-28 lg:pt-20">
+        <div>
+          <p className="text-[15px] font-semibold text-navy/70">
+            Nonprofit Accounting and Form 990 Preparation
+          </p>
+          <h1 className="mt-4 font-serif text-[42px] font-semibold leading-[1.06] tracking-tight text-navy sm:text-[56px]">
+            The financial storytellers behind your mission's work.
+          </h1>
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink/80">
+            We serve nonprofits across many sectors, all throughout the US. Education, mentoring, and youth services are where we do most of our work, and organizations in other sectors are just as welcome here. One team runs your full accounting cycle, from the daily transactions to the annual filing, so your books stay clean all year and filing season is simple.
+          </p>
+        </div>
+        {showPhoto && (
+          <img
+            src="/images/nonprofit-preview.jpg"
+            alt="Two people reviewing financial documents together"
+            className="aspect-[4/3] w-full rounded-2xl border-[6px] border-tan object-cover"
+          />
+        )}
+      </section>
+
+      {/* What we handle */}
+      <section className="border-t border-navy/10 bg-white/60">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:py-28">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <h2 className="font-serif text-4xl font-semibold tracking-tight text-navy sm:text-[44px]">
+              What we handle, start to finish
+            </h2>
+          </div>
+
+          <ol className="border-t border-navy/15">
+            {SERVICES.map((s, i) => (
+              <li key={s.title} className="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-navy/15 py-6 sm:grid-cols-[3rem_1fr]">
+                <span className="pt-0.5 font-serif text-lg text-sage">{String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-lg font-semibold text-navy">
+                    {s.title}
+                    {s.strength && (
+                      <span className="rounded-full bg-sage-soft px-2.5 py-0.5 text-xs font-medium text-navy">A real strength of ours</span>
+                    )}
+                  </h3>
+                  <p className="mt-1.5 leading-relaxed text-ink/80">{s.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Bundle */}
+      <section className="bg-sage-soft">
+        <div className="mx-auto max-w-4xl px-5 py-16 text-center sm:px-8 lg:py-20">
+          <p className="font-serif text-3xl font-semibold text-navy sm:text-4xl">Bundle it, or start with one piece.</p>
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-ink/80">
+            Every service above can stand on its own or come together in one package. Plenty of organizations start with a single need, like audit prep or a financial review, and add the rest as they grow.
+          </p>
+        </div>
+      </section>
+
+      {/* Who + How */}
+      <section className="mx-auto grid max-w-6xl gap-14 px-5 py-20 sm:px-8 md:grid-cols-2 lg:gap-20 lg:py-28">
+        <div>
+          <h2 className="font-serif text-3xl font-semibold text-navy">Who this is for</h2>
+          <p className="mt-4 text-lg leading-relaxed text-ink/80">
+            Small and midsize nonprofits that have outgrown a volunteer treasurer or a spreadsheet, and want a finance partner who understands grants, boards, and compliance, without hiring a full-time accountant.
+          </p>
+        </div>
+        <div className="md:border-l md:border-sage md:pl-14 lg:pl-20">
+          <h2 className="font-serif text-3xl font-semibold text-navy">How it starts</h2>
+          <p className="mt-4 text-lg leading-relaxed text-ink/80">
+            Book a discovery call. We look at where your books stand, your filing deadlines, and what your board and funders need. Then you get a custom package built around your organization, with a clear price before we start.
+          </p>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="mx-auto max-w-6xl px-5 pb-24 sm:px-8">
+        <div className="flex flex-col items-start gap-8 rounded-3xl bg-tan-soft p-8 sm:p-12 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-center gap-5">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-4 border-tan bg-cream font-serif text-xl text-navy">
+              LA
+            </div>
+            <p className="max-w-md text-lg leading-snug text-navy">
+              Led by Luz Aquino-Darezzi, IRS-licensed Enrolled Agent.{' '}
+              <span className="whitespace-nowrap font-semibold">Hablamos español.</span>
+            </p>
+          </div>
+          <LetsChat size="lg" />
+        </div>
+      </section>
+
+      <Footer onNavigate={onNavigate} />
+    </div>
+  )
+}
+
+export const args = {
+  showPhoto: true,
+}
+
+export const argTypes = {
+  showPhoto: { control: 'boolean' },
+}
+
+const SERVICES: { title: string; body: string; strength?: boolean }[] = [
+  { title: 'Bookkeeping, done right every month.', body: 'Donations, grants, and expenses recorded as they happen, with fund and grant tracking so restricted money stays restricted and every funder can see where their dollars went.' },
+  { title: 'Bank reconciliations.', body: 'Every account tied out monthly, so your balances are never a guess.' },
+  { title: 'Accounts payable.', body: 'Bills tracked and paid on time, with approvals documented.' },
+  { title: 'Accounts receivable.', body: 'Pledges, grants, and invoices followed up until the money lands.' },
+  { title: 'Payroll services.', body: 'Staff paid correctly and on time through our provider partners, with the filings handled.' },
+  { title: 'Financial reporting.', body: 'Clear statements your board can actually read, ready for every meeting.' },
+  { title: 'Cash flow and budget versus actuals.', body: 'You see what is coming before it arrives, and where you stand against the budget you set.' },
+  { title: 'Financial review and cleanup.', body: 'A fresh set of expert eyes on your books: what is working, what is off, and what to fix first. Often the right first step before a grant application or a new fiscal year.' },
+  { title: 'Audit prep.', strength: true, body: 'A real strength of ours. When a funder or auditor asks, you walk in organized, with workpapers, support, and internal controls already in place.' },
+  { title: 'US GAAP-compliant financial statements.', body: 'Prepared the way funders, lenders, and auditors expect to see them.' },
+  { title: 'Tax and compliance, handled last because it builds on everything above.', body: 'Form 990, 990-EZ, and 990-N preparation and filing, state charitable registration renewals, and vendor 1099s, all done on time.' },
+]
