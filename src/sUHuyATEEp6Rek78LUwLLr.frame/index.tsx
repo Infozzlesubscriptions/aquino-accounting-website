@@ -90,9 +90,6 @@ export default function Home(props: Props) {
               <ServiceRow key={rowIndex} row={row} rowIndex={rowIndex} onNavigate={onNavigate} />
             ))}
           </div>
-          <p className="mt-11 border-t border-navy/15 pt-7 font-serif text-xl text-navy/90">
-            Every engagement is a custom package, built around what you actually need.
-          </p>
         </div>
       </section>
 
