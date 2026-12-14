@@ -62,7 +62,7 @@ export function ContactForm() {
             Message <span aria-hidden="true">*</span>
             <textarea required name="message" rows={5} className={`mt-2 resize-y ${fieldClass}`} placeholder="How can we help?" />
           </label>
-          <button type="submit" className="mt-7 rounded-full bg-navy px-7 py-3.5 text-sm font-semibold text-cream transition-colors hover:bg-navy/85">
+          <button type="submit" className="mx-auto mt-7 block min-h-12 w-full max-w-[360px] rounded-full bg-navy px-7 py-3.5 text-sm font-semibold text-cream transition-colors hover:bg-navy/85 lg:mx-0 lg:w-auto">
             Open email draft
           </button>
           <p className="mt-4 text-sm leading-relaxed text-ink/65">

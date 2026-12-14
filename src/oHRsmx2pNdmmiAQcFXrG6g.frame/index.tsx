@@ -96,7 +96,7 @@ export default function NonprofitForm990(props: Props) {
 
       {/* CTA */}
       <section className="mx-auto max-w-[1320px] px-5 pb-24 sm:px-8">
-        <div className="flex flex-col items-start gap-8 rounded-3xl bg-tan-soft p-8 sm:p-12 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col items-start gap-8 rounded-3xl bg-tan-soft p-8 sm:p-12 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center gap-5">
             <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-4 border-tan bg-cream font-serif text-xl text-navy">
               LA
@@ -106,7 +106,7 @@ export default function NonprofitForm990(props: Props) {
               <span className="whitespace-nowrap font-semibold">Hablamos español.</span>
             </p>
           </div>
-          <LetsChat size="lg" />
+          <LetsChat size="lg" className="w-full max-w-[360px] justify-center self-center lg:w-auto lg:self-auto" />
         </div>
       </section>
 

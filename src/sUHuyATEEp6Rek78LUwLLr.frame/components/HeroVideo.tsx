@@ -51,8 +51,8 @@ export function HeroVideo({ videoSrc }: { videoSrc: string }) {
           </p>
         </div>
 
-        <div className="hero-bottom mt-10 flex flex-col gap-6 border-t border-cream/20 pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <LetsChat size="lg" className="self-start" />
+        <div className="hero-bottom mt-10 flex flex-col gap-6 border-t border-cream/20 pt-8 lg:flex-row lg:items-center lg:justify-between">
+          <LetsChat size="lg" className="w-full max-w-[360px] justify-center self-center lg:w-auto lg:self-start" />
 
           {hasVideo && (
             <button

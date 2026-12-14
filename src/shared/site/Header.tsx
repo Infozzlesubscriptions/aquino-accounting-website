@@ -116,7 +116,7 @@ export function Header({ current, onNavigate }: Props) {
                 <button onClick={() => goToSection('about')} className="block w-full py-2 text-left font-medium text-navy">About</button>
                <button onClick={() => goToSection('contact')} className="block w-full py-2 text-left font-medium text-navy">Contact</button>
               <div className="pt-4">
-                <LetsChat />
+                <LetsChat className="w-full justify-center" />
               </div>
             </div>
           </motion.nav>
