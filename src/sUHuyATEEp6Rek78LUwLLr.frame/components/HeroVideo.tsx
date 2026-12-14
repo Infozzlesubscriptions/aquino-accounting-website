@@ -24,7 +24,7 @@ export function HeroVideo({ videoSrc }: { videoSrc: string }) {
   }
 
   return (
-    <section className="relative isolate flex min-h-[calc(100svh-80px)] items-center overflow-hidden bg-navy">
+    <section className="relative isolate flex min-h-[min(76svh,680px)] items-center overflow-hidden bg-navy lg:min-h-[calc(100svh-80px)]">
       {hasVideo ? (
         <video
           ref={ref}

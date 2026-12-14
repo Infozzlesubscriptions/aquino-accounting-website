@@ -20,11 +20,11 @@ export default function Home(props: Props) {
       <HeroVideo videoSrc={videoSrc} />
 
       {/* About Luz */}
-      <section id="about" aria-labelledby="about-heading" className="relative isolate overflow-clip bg-cream px-5 py-20 sm:px-8 lg:py-28">
+      <section id="about" aria-labelledby="about-heading" className="relative isolate overflow-clip bg-cream px-5 py-14 sm:px-8 sm:py-20 lg:py-28">
         <div aria-hidden="true" className="pointer-events-none absolute -right-56 -top-48 -z-10 h-[560px] w-[560px] rounded-full bg-sage/10" />
         <div className="mx-auto max-w-[1320px]">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy/65">About the founder</p>
-          <div className="mt-10 grid items-start gap-10 lg:mt-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <div className="mt-7 grid items-start gap-7 sm:mt-10 sm:gap-10 lg:mt-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <div className="lg:sticky lg:top-28 lg:self-start">
               <img
                 src="/images/luz-aquino-darezzi.png"
@@ -34,7 +34,7 @@ export default function Home(props: Props) {
             </div>
             <div>
               <h2 id="about-heading" className="font-serif text-4xl font-semibold tracking-tight text-navy sm:text-[48px]">Meet Luz</h2>
-              <div className="mt-6 max-w-[50ch] space-y-5 text-[16px] leading-[1.85] text-ink/85 sm:text-[17px]">
+              <div className="mt-5 max-w-[50ch] space-y-4 text-[16px] leading-[1.7] text-ink/85 sm:mt-6 sm:space-y-5 sm:text-[17px] sm:leading-[1.85]">
                 <p>Hi, I’m Luz Aquino-Darezzi, owner of Aquino Accounting &amp; Advising Inc and an IRS-Licensed Enrolled Agent. We are a small boutique, family-led accounting and tax firm serving individuals, small businesses and nonprofit organizations.</p>
                 <p>As a business owner myself, I understand how much you juggle, and how valuable it is to have someone you trust helping you make sense of the numbers. I built this firm to offer thoughtful, personalized support that goes beyond completing reports and filing returns.</p>
                 <p>Our small team brings a collaborative, relationship-focused approach to individual and business tax preparation, bookkeeping and financial advisory services. We don’t just crunch the numbers; we become your trusted financial partner!</p>
@@ -48,20 +48,21 @@ export default function Home(props: Props) {
       </section>
 
       {/* Team: portraits will be added once real photos are supplied. */}
-      <section id="team" aria-labelledby="team-heading" className="relative isolate overflow-hidden bg-navy px-5 py-20 sm:px-8 lg:py-28">
+      <section id="team" aria-labelledby="team-heading" className="relative isolate overflow-hidden bg-navy px-5 py-14 sm:px-8 sm:py-20 lg:py-28">
         <div aria-hidden="true" className="pointer-events-none absolute -right-56 -top-56 -z-10 h-[560px] w-[560px] rounded-full bg-sage/10" />
         <div className="mx-auto max-w-[1320px]">
           <div className="text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sage">The people behind the numbers</p>
             <h2 id="team-heading" className="mt-4 font-serif text-4xl font-semibold tracking-tight text-cream sm:text-[48px]">Meet the team</h2>
           </div>
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-6">
+          <p className="mt-6 text-center text-sm text-cream/75 lg:hidden">Swipe to meet the team →</p>
+          <ul aria-label="Team members, scroll horizontally" tabIndex={0} className="horizontal-cards mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-2 touch-pan-x lg:mt-14 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:pb-0">
             {TEAM.map((person) => (
-              <li key={person.name} className="flex min-h-[250px] flex-col items-center justify-center rounded-[28px] border border-navy/10 bg-cream px-6 py-10 text-center shadow-[0_16px_34px_rgba(22,50,74,0.06)]">
+              <li key={person.name} className="flex min-h-[220px] shrink-0 basis-[82%] snap-start flex-col items-center justify-center rounded-[28px] border border-navy/10 bg-cream px-6 py-6 text-center shadow-[0_16px_34px_rgba(22,50,74,0.06)] sm:basis-[45%] lg:min-h-[250px] lg:shrink lg:basis-auto lg:py-10">
                 <span aria-hidden="true" className="flex h-16 w-16 items-center justify-center rounded-full bg-sage-soft font-serif text-xl font-semibold text-navy">{person.initials}</span>
-                <h3 className="mt-6 font-serif text-2xl font-semibold text-navy">{person.name}</h3>
+                <h3 className="mt-4 font-serif text-2xl font-semibold text-navy lg:mt-6">{person.name}</h3>
                 <p className="mt-3 max-w-[28ch] text-sm leading-relaxed text-ink/70">{person.role}</p>
-                <span aria-hidden="true" className="mt-6 h-[3px] w-10 rounded-full bg-sage" />
+                <span aria-hidden="true" className="mt-4 h-[3px] w-10 rounded-full bg-sage lg:mt-6" />
               </li>
             ))}
           </ul>
@@ -72,7 +73,7 @@ export default function Home(props: Props) {
       <section id="services" className="relative isolate overflow-hidden bg-[#f8f6ef] text-navy">
         <div aria-hidden="true" className="pointer-events-none absolute -right-56 -top-56 -z-10 h-[620px] w-[620px] rounded-full border-[120px] border-sage/15" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-72 -left-64 -z-10 h-[560px] w-[560px] rounded-full bg-sage/10" />
-        <div className="relative mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-28">
+        <div className="relative mx-auto max-w-[1320px] px-5 py-14 sm:px-8 sm:py-20 lg:py-28">
           <div className="grid gap-6 md:grid-cols-[1.3fr_1fr] md:items-end md:gap-14">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy/65">What we do</p>
@@ -87,7 +88,7 @@ export default function Home(props: Props) {
 
           <div className="mt-12 lg:hidden">
             <p className="mb-4 text-sm font-medium text-navy/70">Swipe to explore services →</p>
-            <ul aria-label="Services, scroll horizontally" tabIndex={0} className="service-carousel flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-4 touch-pan-x">
+            <ul aria-label="Services, scroll horizontally" tabIndex={0} className="horizontal-cards flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-4 touch-pan-x">
               {TILES.map((tile, index) => (
                 <ServiceCard
                   key={tile.key}
@@ -110,7 +111,7 @@ export default function Home(props: Props) {
       {/* Tailored to your mission */}
       <section className="relative isolate overflow-hidden bg-navy text-cream">
         <div aria-hidden="true" className="pointer-events-none absolute -right-56 top-12 -z-10 h-[600px] w-[600px] rounded-full bg-sage/10" />
-        <div className="relative mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-28">
+        <div className="relative mx-auto max-w-[1320px] px-5 py-14 sm:px-8 sm:py-20 lg:py-28">
           <Feature
             dark
             image="/images/nonprofit-preview.jpg"
@@ -127,7 +128,7 @@ export default function Home(props: Props) {
       {/* Tailored to your business */}
       <section className="relative isolate overflow-hidden bg-[#f8f6ef]">
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-60 -left-56 -z-10 h-[520px] w-[520px] rounded-full bg-tan/15" />
-        <div className="relative mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-28">
+        <div className="relative mx-auto max-w-[1320px] px-5 py-14 sm:px-8 sm:py-20 lg:py-28">
           <Feature
             reverse
             image="/images/business-preview.jpg"
@@ -143,14 +144,14 @@ export default function Home(props: Props) {
       </section>
 
       {/* Security + AI */}
-      <section className="bg-navy px-5 py-20 sm:px-8 lg:py-28">
-        <div className="mx-auto grid max-w-[1320px] gap-5 md:grid-cols-2 lg:gap-6">
-          <article className="relative isolate flex min-h-[390px] flex-col overflow-hidden rounded-[28px] border border-cream/10 bg-navy-soft p-8 text-cream shadow-[0_16px_40px_rgba(0,0,0,0.12)] sm:p-10 lg:p-12">
+      <section className="bg-navy px-5 py-14 sm:px-8 sm:py-20 lg:py-28">
+        <div className="mx-auto grid max-w-[1320px] gap-4 md:grid-cols-2 lg:gap-6">
+          <article className="relative isolate flex min-h-[320px] flex-col overflow-hidden rounded-[28px] border border-cream/10 bg-navy-soft p-7 text-cream shadow-[0_16px_40px_rgba(0,0,0,0.12)] sm:min-h-[390px] sm:p-10 lg:p-12">
             <div aria-hidden="true" className="pointer-events-none absolute -right-28 -top-32 -z-10 h-80 w-80 rounded-full border-[70px] border-sage/10" />
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-sage/50 bg-sage/10">
               <Lock aria-hidden="true" className="h-7 w-7 text-sage" />
             </div>
-            <div className="mt-auto pt-14">
+            <div className="mt-auto pt-8 sm:pt-14">
               <h2 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">Your data, protected</h2>
               <div aria-hidden="true" className="mt-5 h-1 w-12 rounded-full bg-sage" />
               <p className="mt-6 max-w-[58ch] text-[15px] leading-[1.85] text-cream/85 sm:text-base">
@@ -158,12 +159,12 @@ export default function Home(props: Props) {
               </p>
             </div>
           </article>
-          <article className="relative isolate flex min-h-[390px] flex-col overflow-hidden rounded-[28px] border border-navy/10 bg-sage-soft p-8 text-navy shadow-[0_16px_40px_rgba(22,50,74,0.06)] sm:p-10 lg:p-12">
+          <article className="relative isolate flex min-h-[320px] flex-col overflow-hidden rounded-[28px] border border-navy/10 bg-sage-soft p-7 text-navy shadow-[0_16px_40px_rgba(22,50,74,0.06)] sm:min-h-[390px] sm:p-10 lg:p-12">
             <div aria-hidden="true" className="pointer-events-none absolute -right-28 -top-32 -z-10 h-80 w-80 rounded-full border-[70px] border-cream/70" />
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-navy/15 bg-cream/70">
               <span aria-hidden="true" className="font-serif text-xl font-semibold tracking-tight">AI</span>
             </div>
-            <div className="mt-auto pt-14">
+            <div className="mt-auto pt-8 sm:pt-14">
               <h2 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">How we use AI</h2>
               <div aria-hidden="true" className="mt-5 h-1 w-12 rounded-full bg-[#718a70]" />
               <p className="mt-6 max-w-[58ch] text-[15px] leading-[1.85] text-navy/85 sm:text-base">
@@ -274,7 +275,7 @@ function Feature({
   children: React.ReactNode
 }) {
   return (
-    <div className="grid items-center gap-10 md:grid-cols-2 lg:gap-20">
+    <div className="grid items-center gap-7 sm:gap-10 md:grid-cols-2 lg:gap-20">
       <div className={reverse ? 'md:order-2' : ''}>
          <img src={image} alt={alt} className="aspect-[4/3] w-full rounded-2xl border-[6px] border-tan object-cover" />
       </div>

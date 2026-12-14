@@ -15,7 +15,7 @@ export function Testimonials({ reviews, flagNames }: { reviews: Review[]; flagNa
   const longest = reviews.reduce((previous, review) => review.text.length > previous.text.length ? review : previous, reviews[0])
 
   return (
-    <section id="reviews" aria-labelledby="reviews-heading" className="relative overflow-hidden bg-tan-soft py-20 lg:py-28">
+    <section id="reviews" aria-labelledby="reviews-heading" className="relative overflow-hidden bg-tan-soft py-14 sm:py-20 lg:py-28">
       <div aria-hidden="true" className="pointer-events-none absolute -right-64 -top-72 h-[680px] w-[680px] rounded-full bg-cream/35" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-72 -left-56 h-[520px] w-[520px] rounded-full border-[100px] border-sage/15" />
       <div className="relative mx-auto max-w-[1320px] px-5 text-center sm:px-8">
@@ -30,7 +30,7 @@ export function Testimonials({ reviews, flagNames }: { reviews: Review[]; flagNa
         </div>
       </div>
 
-      <div className="relative mt-12 sm:mt-16">
+      <div className="relative mt-8 sm:mt-16">
         <div aria-hidden="true" className="invisible mx-auto w-[min(82vw,360px)] pb-10 pt-3 sm:w-[420px]">
           <Card review={longest} index={0} center flagNames />
         </div>
@@ -80,7 +80,7 @@ export function Testimonials({ reviews, flagNames }: { reviews: Review[]; flagNa
 
 function Card({ review, index, center, flagNames }: { review: Review; index: number; center: boolean; flagNames: boolean }) {
   return (
-    <div className={`flex min-h-[445px] flex-col rounded-[34px] bg-sage px-7 pb-8 pt-7 text-navy shadow-[0_10px_25px_rgba(22,50,74,0.16)] sm:min-h-[480px] sm:px-9 sm:pb-9 sm:pt-8 ${center ? 'shadow-[0_15px_32px_rgba(22,50,74,0.22)]' : ''}`}>
+    <div className={`flex min-h-[390px] flex-col rounded-[34px] bg-sage px-7 pb-8 pt-7 text-navy shadow-[0_10px_25px_rgba(22,50,74,0.16)] sm:min-h-[480px] sm:px-9 sm:pb-9 sm:pt-8 ${center ? 'shadow-[0_15px_32px_rgba(22,50,74,0.22)]' : ''}`}>
       <figcaption className="flex items-center gap-4">
         <span aria-hidden="true" className={`flex h-17 w-17 shrink-0 items-center justify-center rounded-full text-4xl font-medium text-white sm:h-20 sm:w-20 ${AVATAR_TONES[index % AVATAR_TONES.length]}`}>
           {review.confirmed ? initials(review.name).slice(0, 1) : 'G'}

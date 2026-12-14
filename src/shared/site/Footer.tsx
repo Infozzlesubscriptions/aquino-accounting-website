@@ -15,7 +15,7 @@ export function Footer({ onNavigate }: { onNavigate?: (to: PageKey) => void }) {
     <>
     <ContactForm />
     <footer className="bg-navy text-cream">
-      <div className="mx-auto grid max-w-[1320px] gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1.3fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-[1320px] gap-8 px-5 py-12 sm:gap-12 sm:px-8 sm:py-16 md:grid-cols-[1.3fr_1fr_1fr]">
         <div className="space-y-5">
           <div className="inline-block rounded-xl bg-cream px-5 py-4">
             <img src={LOGO_NAVY} alt="Aquino Accounting" className="h-9 w-auto" />
