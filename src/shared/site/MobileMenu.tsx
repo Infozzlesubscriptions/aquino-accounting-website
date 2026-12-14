@@ -18,13 +18,13 @@ type Props = {
 export function MobileMenu({ onClose, onHome, onNavigate, onSection }: Props) {
   const [servicesOpen, setServicesOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
-  const closeRef = useRef<HTMLButtonElement>(null)
+  const homeRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const previousFocus = document.activeElement as HTMLElement | null
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    closeRef.current?.focus()
+    homeRef.current?.focus()
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -81,13 +81,8 @@ export function MobileMenu({ onClose, onHome, onNavigate, onSection }: Props) {
         onClick={(event) => event.stopPropagation()}
         className="absolute inset-y-0 right-0 flex w-[88vw] flex-col overflow-y-auto bg-cream text-navy shadow-[-16px_0_40px_rgba(0,0,0,0.12)]"
       >
-        <div className="flex min-h-16 items-center justify-between border-b border-navy/10 px-6 sm:px-8">
-          <span className="font-serif text-xl font-semibold">Menu</span>
-          <button ref={closeRef} type="button" onClick={onClose} className="rounded-lg px-3 py-2 text-sm font-medium text-navy hover:bg-navy/5">Close</button>
-        </div>
-
         <nav aria-label="Mobile navigation" className="border-b border-navy/10">
-          <button onClick={onHome} className="flex min-h-16 w-full items-center border-b border-navy/10 px-6 text-left text-sm font-semibold uppercase tracking-[0.1em] hover:bg-sage-soft/60 sm:px-8">Home</button>
+          <button ref={homeRef} onClick={onHome} className="flex min-h-16 w-full items-center border-b border-navy/10 px-6 text-left text-sm font-semibold uppercase tracking-[0.1em] hover:bg-sage-soft/60 sm:px-8">Home</button>
           <button
             onClick={() => setServicesOpen((value) => !value)}
             aria-expanded={servicesOpen}
