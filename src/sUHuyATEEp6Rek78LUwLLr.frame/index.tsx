@@ -187,13 +187,9 @@ function TeamCard({ person, index }: { person: typeof TEAM[number]; index: numbe
       >
         <span className="team-flip-inner">
           <span className={`team-flip-face team-flip-front border-[3px] border-cream ${index % 2 ? 'bg-sage-soft' : 'bg-tan-soft'}`}>
-            {person.photo ? (
-              <img src={person.photo} alt="" className="h-full w-full object-cover" />
-            ) : (
-              <TeamPortrait index={index} />
-            )}
+            <img src={person.photo} alt="" className="block h-[calc(100%-118px)] w-full object-cover object-center" />
             <span className="absolute inset-x-[-1px] bottom-[-1px] flex min-h-[118px] flex-col items-center justify-center rounded-[27px] bg-cream px-3 py-5 text-center shadow-[0_-8px_22px_rgba(22,50,74,0.06)]">
-              <span className="text-lg font-semibold leading-tight text-navy sm:text-xl xl:text-[22px]">{person.name}</span>
+              <span className="font-serif text-lg font-semibold leading-tight text-navy sm:text-xl xl:text-[22px]">{person.name}</span>
               <span className="mt-2 text-[10px] font-semibold uppercase leading-relaxed tracking-[0.16em] text-ink/65 xl:text-[11px]">{person.role}</span>
               <span aria-hidden="true" className="mt-3 h-[3px] w-10 rounded-full bg-[#88985d]" />
             </span>
@@ -207,75 +203,6 @@ function TeamCard({ person, index }: { person: typeof TEAM[number]; index: numbe
         </span>
       </button>
     </li>
-  )
-}
-
-/** Editorial illustrations, not likenesses or photos of the team. */
-function TeamPortrait({ index }: { index: number }) {
-  const portraits = [
-    { background: '#d7d2c5', glow: '#f8f3e9', skin: '#bc795d', shadow: '#965843', hair: '#302c31', shirt: '#18394b', style: 'long' },
-    { background: '#c6d3c8', glow: '#eaf1e9', skin: '#b88061', shadow: '#916045', hair: '#313332', shirt: '#324d64', style: 'short' },
-    { background: '#cbd2c1', glow: '#f1efe4', skin: '#a9694e', shadow: '#824d3c', hair: '#292e2c', shirt: '#e9dfd3', style: 'waves' },
-    { background: '#d4cdc1', glow: '#f4eee2', skin: '#a86e54', shadow: '#85523f', hair: '#35302d', shirt: '#395266', style: 'crop' },
-  ] as const
-  const portrait = portraits[index % portraits.length]
-  const id = `portrait-${index}`
-
-  return (
-    <svg aria-label="Illustrated face placeholder, not an employee photo" role="img" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" className="block h-full w-full">
-      <defs>
-        <linearGradient id={`${id}-bg`} x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor={portrait.glow} />
-          <stop offset="1" stopColor={portrait.background} />
-        </linearGradient>
-        <linearGradient id={`${id}-shirt`} x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor={portrait.shirt} />
-          <stop offset="1" stopColor={index === 2 ? '#d8d4c9' : '#1c2e39'} />
-        </linearGradient>
-      </defs>
-      <rect width="400" height="520" fill={`url(#${id}-bg)`} />
-      <circle cx="308" cy="104" r="160" fill="#fff" opacity=".16" />
-      <path d="M0 420 Q115 390 200 415 Q290 383 400 435 V520 H0Z" fill="#a8c0a8" opacity=".34" />
-      <g transform="translate(40 0) scale(.8)">
-      {(portrait.style === 'long' || portrait.style === 'waves') && (
-        <path d="M110 189 Q112 72 203 73 Q300 78 293 188 L318 381 Q260 413 201 386 Q130 412 85 380Z" fill={portrait.hair} />
-      )}
-      <path d="M45 570 Q55 382 158 354 L178 342 H222 L247 354 Q345 382 355 570Z" fill={`url(#${id}-shirt)`} />
-      <path d="M167 360 H233 V411 Q201 446 167 410Z" fill={portrait.shadow} />
-      <path d="M160 391 L200 429 L241 391 Q218 468 201 520 Q181 465 160 391Z" fill="#f8f8f0" opacity=".9" />
-      <ellipse cx="117" cy="256" rx="17" ry="28" fill={portrait.shadow} />
-      <ellipse cx="283" cy="256" rx="17" ry="28" fill={portrait.shadow} />
-      <path d="M122 182 Q125 104 200 99 Q275 105 278 183 L278 281 Q272 358 200 380 Q128 359 122 281Z" fill={portrait.skin} />
-      <path d="M149 242 Q166 233 183 243 M217 243 Q234 233 251 242" fill="none" stroke={portrait.hair} strokeWidth="5" strokeLinecap="round" />
-      <circle cx="168" cy="250" r="4" fill={portrait.hair} />
-      <circle cx="233" cy="250" r="4" fill={portrait.hair} />
-      <path d="M202 259 L193 297 Q199 303 209 299" fill="none" stroke={portrait.shadow} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M178 324 Q200 338 223 323" fill="none" stroke={portrait.shadow} strokeWidth="4" strokeLinecap="round" />
-      {(index === 0 || index === 2) && (
-        <g fill="none" stroke="#b79252" strokeWidth="4">
-          <circle cx="117" cy="276" r="7" />
-          <circle cx="283" cy="276" r="7" />
-        </g>
-      )}
-      {index === 3 && (
-        <g fill="none" stroke={portrait.hair} strokeWidth="5">
-          <circle cx="168" cy="253" r="23" />
-          <circle cx="232" cy="253" r="23" />
-          <path d="M191 253 Q200 247 209 253 M145 247 L123 240 M255 247 L277 240" />
-        </g>
-      )}
-      {portrait.style === 'short' ? (
-        <path d="M120 213 Q104 145 143 111 Q185 74 246 96 Q292 112 284 210 L269 192 Q257 161 246 145 Q186 177 125 166Z" fill={portrait.hair} />
-      ) : portrait.style === 'crop' ? (
-        <path d="M118 207 Q105 133 152 103 Q205 69 252 105 Q293 128 283 205 L271 185 Q244 152 231 153 Q165 181 123 169Z" fill={portrait.hair} />
-      ) : portrait.style === 'waves' ? (
-        <path d="M119 213 Q100 132 147 99 Q197 62 253 99 Q303 135 281 212 L264 169 Q235 180 214 150 Q183 175 134 161Z" fill={portrait.hair} />
-      ) : (
-        <path d="M119 216 Q99 139 140 102 Q197 65 257 107 Q302 142 280 216 L267 177 Q229 165 211 134 Q173 175 131 172Z" fill={portrait.hair} />
-      )}
-      {portrait.style === 'long' && <path d="M117 176 Q107 272 91 373 M281 176 Q291 283 309 374" fill="none" stroke={portrait.hair} strokeWidth="24" strokeLinecap="round" />}
-      </g>
-    </svg>
   )
 }
 
@@ -338,10 +265,10 @@ const TILES: { key: PageKey; title: string; line: string; image: string }[] = [
 ]
 
 const TEAM = [
-  { name: 'Luz Aquino-Darezzi', initials: 'LA', role: 'Founder, IRS-licensed Enrolled Agent', photo: '' },
-  { name: 'Andrew Darezzi', initials: 'AD', role: 'Automation Solutions Lead, leads our cybersecurity', photo: '' },
-  { name: 'Rebeca Lopez', initials: 'RL', role: 'Bookkeeping & Tax', photo: '' },
-  { name: 'Chris Perez', initials: 'CP', role: 'Automation & Accounting Assistant', photo: '' },
+  { name: 'Luz Aquino-Darezzi', initials: 'LA', role: 'Founder, IRS-licensed Enrolled Agent', photo: '/images/team-luz.png' },
+  { name: 'Andrew Darezzi', initials: 'AD', role: 'Automation Solutions Lead, leads our cybersecurity', photo: '/images/team-andrew.png' },
+  { name: 'Rebeca Lopez', initials: 'RL', role: 'Bookkeeping & Tax', photo: '/images/team-rebeca.png' },
+  { name: 'Chris Perez', initials: 'CP', role: 'Automation & Accounting Assistant', photo: '/images/team-chris.png' },
 ]
 
 const REVIEWS = [

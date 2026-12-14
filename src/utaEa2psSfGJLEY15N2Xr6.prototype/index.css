@@ -26,6 +26,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-serif); }
+
 button:not(:disabled), a { cursor: pointer; }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--color-blush); outline-offset: 3px; }
 
