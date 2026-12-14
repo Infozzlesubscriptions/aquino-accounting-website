@@ -76,7 +76,7 @@ export function Header({ current, onNavigate }: Props) {
               )}
             </AnimatePresence>
           </div>
-           <button onClick={() => goToSection('team')} className="py-2 text-navy/75 transition-colors duration-150 hover:text-navy">About</button>
+            <button onClick={() => goToSection('about')} className="py-2 text-navy/75 transition-colors duration-150 hover:text-navy">About</button>
            <button onClick={() => goToSection('contact')} className="py-2 text-navy/75 transition-colors duration-150 hover:text-navy">Contact</button>
         </nav>
 
@@ -113,7 +113,7 @@ export function Header({ current, onNavigate }: Props) {
                   {!s.ready && <span className="text-xs text-muted">Coming soon</span>}
                 </button>
                ))}
-               <button onClick={() => goToSection('team')} className="block w-full py-2 text-left font-medium text-navy">About</button>
+                <button onClick={() => goToSection('about')} className="block w-full py-2 text-left font-medium text-navy">About</button>
                <button onClick={() => goToSection('contact')} className="block w-full py-2 text-left font-medium text-navy">Contact</button>
               <div className="pt-4">
                 <LetsChat />

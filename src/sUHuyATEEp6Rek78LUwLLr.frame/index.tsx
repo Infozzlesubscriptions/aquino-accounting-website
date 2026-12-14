@@ -75,6 +75,30 @@ export default function Home(props: Props) {
         </div>
       </section>
 
+      {/* About Luz */}
+      <section id="about" aria-labelledby="about-heading" className="relative isolate overflow-hidden bg-cream px-5 py-20 sm:px-8 lg:py-28">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-56 -top-48 -z-10 h-[560px] w-[560px] rounded-full bg-sage/10" />
+        <div className="mx-auto max-w-[1320px]">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy/65">About the founder</p>
+          <h2 id="about-heading" className="mt-4 font-serif text-4xl font-semibold tracking-tight text-navy sm:text-[48px]">Meet Luz</h2>
+          <div className="mt-10 grid items-start gap-10 lg:mt-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+            <img
+              src="/images/about-luz.png"
+              alt="Luz Aquino-Darezzi, owner of Aquino Accounting & Advising"
+              className="mx-auto h-auto w-full max-w-[550px]"
+            />
+            <div className="max-w-[68ch] space-y-5 text-[16px] leading-[1.85] text-ink/85 sm:text-[17px]">
+              <p>Hi, I’m Luz Aquino-Darezzi, owner of Aquino Accounting &amp; Advising Inc and an IRS-Licensed Enrolled Agent. We are a small boutique, family-led accounting and tax firm serving individuals, small businesses and nonprofit organizations.</p>
+              <p>As a business owner myself, I understand how much you juggle, and how valuable it is to have someone you trust helping you make sense of the numbers. I built this firm to offer thoughtful, personalized support that goes beyond completing reports and filing returns.</p>
+              <p>Our small team brings a collaborative, relationship-focused approach to individual and business tax preparation, bookkeeping and financial advisory services. We don’t just crunch the numbers; we become your trusted financial partner!</p>
+              <p>To us, being a boutique firm means taking the time to understand your situation, explaining things clearly, and helping you feel comfortable asking questions. Whether you’re preparing your personal taxes, growing a business, or managing a nonprofit, we want you to feel supported, not overwhelmed.</p>
+              <p>Our goal is simple: to help you stay organized and compliant, understand your finances, and move forward with greater confidence.</p>
+              <p className="font-semibold text-navy">Let’s talk about how we can support you.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Team */}
       <section id="team" className="relative isolate overflow-hidden bg-[#f8f6ef] px-5 py-20 sm:px-8 lg:py-28">
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-52 -z-10 h-[420px] w-[420px] rounded-full bg-sage/15 lg:h-[640px] lg:w-[640px]" />
