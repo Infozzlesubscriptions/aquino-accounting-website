@@ -140,28 +140,29 @@ function ServiceCard({ tile, index, onNavigate, onMouseEnter, onFocus }: {
 }) {
   const service = SERVICES.find((item) => item.key === tile.key)!
   const featured = tile.key === 'nonprofit'
-  const tone = featured ? 'bg-sage text-navy' : index === 1 || index === 4 ? 'bg-tan-soft text-navy' : 'bg-cream text-navy'
   const content = (
     <>
-      <div className="flex w-full items-start justify-between">
-        <span className="flex h-11 w-11 items-center justify-center rounded-full border border-navy/20 font-serif text-lg">{String(index + 1).padStart(2, '0')}</span>
+      <div className="relative z-10 flex w-full items-start justify-between">
+        <span className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/55 bg-navy/25 font-serif text-lg text-cream backdrop-blur-sm">{String(index + 1).padStart(2, '0')}</span>
         {service.ready && <ArrowUpRight aria-hidden="true" className="h-6 w-6 transition-transform duration-200 group-hover:-translate-y-1 group-hover:translate-x-1" />}
       </div>
-      <div className="mt-auto pt-12">
+      <div className="relative z-10 mt-auto pt-12">
         <h3 className={`font-serif font-semibold leading-[1.12] ${featured ? 'max-w-md text-[29px] sm:text-4xl' : 'text-[27px]'}`}>{tile.title}</h3>
-        <p className="mt-4 max-w-md text-[15px] leading-relaxed text-navy/75">{tile.line}</p>
-        {service.ready && <span className="mt-7 inline-flex border-b border-navy/60 pb-1 text-sm font-semibold">Explore this service</span>}
+        <p className="mt-4 max-w-md text-[15px] leading-relaxed text-cream/85">{tile.line}</p>
+        {service.ready && <span className="mt-7 inline-flex border-b border-sage pb-1 text-sm font-semibold">Explore this service</span>}
       </div>
     </>
   )
   return (
-    <li onMouseEnter={onMouseEnter} onFocus={onFocus} className={`service-tile min-w-0 min-h-[270px] overflow-hidden rounded-2xl ${tone}`}>
+    <li onMouseEnter={onMouseEnter} onFocus={onFocus} className="service-tile relative min-w-0 min-h-[270px] overflow-hidden rounded-2xl bg-navy text-cream">
+      <img src={tile.image} alt="" aria-hidden="true" className="service-tile-media pointer-events-none absolute inset-0 h-full w-full object-cover" />
+      <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/75 to-navy/45" />
       {service.ready ? (
-        <button onClick={() => onNavigate?.(tile.key)} className="group flex h-full w-full flex-col p-7 text-left sm:p-8">
+        <button onClick={() => onNavigate?.(tile.key)} className="group relative z-10 flex h-full w-full flex-col p-7 text-left sm:p-8">
           {content}
         </button>
       ) : (
-        <div className="flex h-full flex-col p-7 sm:p-8">{content}</div>
+        <div className="relative z-10 flex h-full flex-col p-7 sm:p-8">{content}</div>
       )}
     </li>
   )
@@ -249,13 +250,13 @@ function Feature({
   )
 }
 
-const TILES: { key: PageKey; title: string; line: string }[] = [
-  { key: 'nonprofit', title: 'Nonprofit Accounting & Form 990 Preparation', line: 'Accurate tax reporting, ready for the public record.' },
-  { key: 'tax', title: 'Tax Preparation', line: 'Planned ahead, never rushed.' },
-  { key: 'bookkeeping', title: 'Bookkeeping', line: 'Monthly or quarterly. Receivables, payables, and cash flow, handled.' },
-  { key: 'payroll', title: 'Payroll & Sales Tax', line: 'Run for you through Gusto, ADP, Paychex, or QuickBooks Payroll.' },
-  { key: 'advisory', title: 'Advisory & Fractional CFO', line: 'A dedicated finance partner in your corner.' },
-  { key: 'automation', title: 'Accounting Automation', line: 'Less busywork, more output.' },
+const TILES: { key: PageKey; title: string; line: string; image: string }[] = [
+  { key: 'nonprofit', title: 'Nonprofit Accounting & Form 990 Preparation', line: 'Accurate tax reporting, ready for the public record.', image: '/images/service-nonprofit.jpg' },
+  { key: 'tax', title: 'Tax Preparation', line: 'Planned ahead, never rushed.', image: '/images/service-tax.jpg' },
+  { key: 'bookkeeping', title: 'Bookkeeping', line: 'Monthly or quarterly. Receivables, payables, and cash flow, handled.', image: '/images/service-bookkeeping.jpg' },
+  { key: 'payroll', title: 'Payroll & Sales Tax', line: 'Run for you through Gusto, ADP, Paychex, or QuickBooks Payroll.', image: '/images/service-payroll.jpg' },
+  { key: 'advisory', title: 'Advisory & Fractional CFO', line: 'A dedicated finance partner in your corner.', image: '/images/service-advisory.jpg' },
+  { key: 'automation', title: 'Accounting Automation', line: 'Less busywork, more output.', image: '/images/service-automation.jpg' },
 ]
 
 const TEAM = [

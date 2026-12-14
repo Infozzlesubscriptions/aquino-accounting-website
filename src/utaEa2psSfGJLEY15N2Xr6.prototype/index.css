@@ -71,6 +71,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--color-blush); o
 .service-tile {
   position: relative;
 }
+.service-tile-media { transition: transform 750ms cubic-bezier(.22,1,.36,1); }
+.service-tile:hover .service-tile-media,
+.service-tile:focus-within .service-tile-media { transform: scale(1.06); }
 .service-row { grid-template-columns: 1fr; }
 @media (min-width: 640px) and (max-width: 1023px) {
   .service-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -91,4 +94,5 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--color-blush); o
 @media (prefers-reduced-motion: reduce) {
   .team-flip-inner { transition-duration: 0ms; }
   .service-row { transition-duration: 0ms; }
+  .service-tile-media { transition-duration: 0ms; }
 }
