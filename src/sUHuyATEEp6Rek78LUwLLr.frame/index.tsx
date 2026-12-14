@@ -184,9 +184,7 @@ function TeamCard({ person, index }: { person: typeof TEAM[number]; index: numbe
             {person.photo ? (
               <img src={person.photo} alt="" className="h-full w-full object-cover" />
             ) : (
-              <span className="flex h-full flex-col items-center justify-center bg-[radial-gradient(circle_at_75%_20%,#f8f8f0_0%,transparent_50%),linear-gradient(145deg,#d0c0b0,#a8c0a8)] text-navy">
-                <span aria-hidden="true" className="font-serif text-7xl text-navy/30 sm:text-8xl">{person.initials}</span>
-              </span>
+              <TeamPortrait index={index} />
             )}
           </span>
           <span className="team-flip-face team-flip-back flex flex-col items-center justify-center bg-navy px-4 text-center text-cream sm:px-6">
@@ -198,6 +196,60 @@ function TeamCard({ person, index }: { person: typeof TEAM[number]; index: numbe
         </span>
       </button>
     </li>
+  )
+}
+
+/** Editorial illustrations, not likenesses or photos of the team. */
+function TeamPortrait({ index }: { index: number }) {
+  const portraits = [
+    { background: '#d7d2c5', glow: '#f8f3e9', skin: '#bc795d', shadow: '#965843', hair: '#302c31', shirt: '#18394b', style: 'long' },
+    { background: '#c6d3c8', glow: '#eaf1e9', skin: '#b88061', shadow: '#916045', hair: '#313332', shirt: '#324d64', style: 'short' },
+    { background: '#cbd2c1', glow: '#f1efe4', skin: '#a9694e', shadow: '#824d3c', hair: '#292e2c', shirt: '#e9dfd3', style: 'waves' },
+    { background: '#d4cdc1', glow: '#f4eee2', skin: '#a86e54', shadow: '#85523f', hair: '#35302d', shirt: '#395266', style: 'crop' },
+  ] as const
+  const portrait = portraits[index % portraits.length]
+  const id = `portrait-${index}`
+
+  return (
+    <svg aria-label="Illustrated face placeholder, not an employee photo" role="img" viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice" className="block h-full w-full">
+      <defs>
+        <linearGradient id={`${id}-bg`} x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor={portrait.glow} />
+          <stop offset="1" stopColor={portrait.background} />
+        </linearGradient>
+        <linearGradient id={`${id}-shirt`} x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor={portrait.shirt} />
+          <stop offset="1" stopColor="#1c2e39" />
+        </linearGradient>
+      </defs>
+      <rect width="400" height="520" fill={`url(#${id}-bg)`} />
+      <circle cx="308" cy="104" r="160" fill="#fff" opacity=".16" />
+      <path d="M0 420 Q115 390 200 415 Q290 383 400 435 V520 H0Z" fill="#a8c0a8" opacity=".34" />
+      {(portrait.style === 'long' || portrait.style === 'waves') && (
+        <path d="M110 189 Q112 72 203 73 Q300 78 293 188 L318 381 Q260 413 201 386 Q130 412 85 380Z" fill={portrait.hair} />
+      )}
+      <path d="M100 520 Q100 411 158 387 L178 375 H222 L247 389 Q305 412 307 520Z" fill={`url(#${id}-shirt)`} />
+      <path d="M167 360 H233 V411 Q201 446 167 410Z" fill={portrait.shadow} />
+      <path d="M160 391 L200 429 L241 391 Q218 468 201 520 Q181 465 160 391Z" fill="#f8f8f0" opacity=".9" />
+      <ellipse cx="117" cy="256" rx="17" ry="28" fill={portrait.shadow} />
+      <ellipse cx="283" cy="256" rx="17" ry="28" fill={portrait.shadow} />
+      <path d="M122 182 Q125 104 200 99 Q275 105 278 183 L278 281 Q272 358 200 380 Q128 359 122 281Z" fill={portrait.skin} />
+      <path d="M149 242 Q166 233 183 243 M217 243 Q234 233 251 242" fill="none" stroke={portrait.hair} strokeWidth="5" strokeLinecap="round" />
+      <circle cx="168" cy="250" r="4" fill={portrait.hair} />
+      <circle cx="233" cy="250" r="4" fill={portrait.hair} />
+      <path d="M202 259 L193 297 Q199 303 209 299" fill="none" stroke={portrait.shadow} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M178 324 Q200 338 223 323" fill="none" stroke={portrait.shadow} strokeWidth="4" strokeLinecap="round" />
+      {portrait.style === 'short' ? (
+        <path d="M120 213 Q104 145 143 111 Q185 74 246 96 Q292 112 284 210 L269 192 Q257 161 246 145 Q186 177 125 166Z" fill={portrait.hair} />
+      ) : portrait.style === 'crop' ? (
+        <path d="M118 207 Q105 133 152 103 Q205 69 252 105 Q293 128 283 205 L271 185 Q244 152 231 153 Q165 181 123 169Z" fill={portrait.hair} />
+      ) : portrait.style === 'waves' ? (
+        <path d="M119 213 Q100 132 147 99 Q197 62 253 99 Q303 135 281 212 L264 169 Q235 180 214 150 Q183 175 134 161Z" fill={portrait.hair} />
+      ) : (
+        <path d="M119 216 Q99 139 140 102 Q197 65 257 107 Q302 142 280 216 L267 177 Q229 165 211 134 Q173 175 131 172Z" fill={portrait.hair} />
+      )}
+      {portrait.style === 'long' && <path d="M117 176 Q107 272 91 373 M281 176 Q291 283 309 374" fill="none" stroke={portrait.hair} strokeWidth="24" strokeLinecap="round" />}
+    </svg>
   )
 }
 
