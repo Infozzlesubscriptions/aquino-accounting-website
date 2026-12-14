@@ -47,6 +47,27 @@ export default function Home(props: Props) {
         </div>
       </section>
 
+      {/* Team: portraits will be added once real photos are supplied. */}
+      <section id="team" aria-labelledby="team-heading" className="relative isolate overflow-hidden bg-[#f8f6ef] px-5 py-20 sm:px-8 lg:py-28">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-56 -top-56 -z-10 h-[560px] w-[560px] rounded-full bg-sage/10" />
+        <div className="mx-auto max-w-[1320px]">
+          <div className="text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy/65">The people behind the numbers</p>
+            <h2 id="team-heading" className="mt-4 font-serif text-4xl font-semibold tracking-tight text-navy sm:text-[48px]">Meet the team</h2>
+          </div>
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-6">
+            {TEAM.map((person) => (
+              <li key={person.name} className="flex min-h-[250px] flex-col items-center justify-center rounded-[28px] border border-navy/10 bg-cream px-6 py-10 text-center shadow-[0_16px_34px_rgba(22,50,74,0.06)]">
+                <span aria-hidden="true" className="flex h-16 w-16 items-center justify-center rounded-full bg-sage-soft font-serif text-xl font-semibold text-navy">{person.initials}</span>
+                <h3 className="mt-6 font-serif text-2xl font-semibold text-navy">{person.name}</h3>
+                <p className="mt-3 max-w-[28ch] text-sm leading-relaxed text-ink/70">{person.role}</p>
+                <span aria-hidden="true" className="mt-6 h-[3px] w-10 rounded-full bg-sage" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* What we do */}
       <section id="services" className="relative isolate overflow-hidden bg-navy text-cream">
         <div aria-hidden="true" className="pointer-events-none absolute -right-56 -top-56 -z-10 h-[620px] w-[620px] rounded-full border-[120px] border-sage/10" />
@@ -259,6 +280,12 @@ const TILES: { key: PageKey; title: string; line: string; image: string }[] = [
   { key: 'payroll', title: 'Payroll & Sales Tax', line: 'Run for you through Gusto, ADP, Paychex, or QuickBooks Payroll.', image: '/images/service-payroll.jpg' },
   { key: 'advisory', title: 'Advisory & Fractional CFO', line: 'A dedicated finance partner in your corner.', image: '/images/service-advisory.jpg' },
   { key: 'automation', title: 'Accounting Automation', line: 'Less busywork, more output.', image: '/images/service-automation.jpg' },
+]
+
+const TEAM = [
+  { name: 'Andrew Darezzi', initials: 'AD', role: 'Automation Solutions Lead, leads our cybersecurity' },
+  { name: 'Rebeca Lopez', initials: 'RL', role: 'Bookkeeping & Tax' },
+  { name: 'Chris Perez', initials: 'CP', role: 'Automation & Accounting Assistant' },
 ]
 
 const REVIEWS = [
