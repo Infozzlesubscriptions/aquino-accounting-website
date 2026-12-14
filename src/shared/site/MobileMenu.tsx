@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { ChevronDown, Facebook, Instagram, Linkedin, X } from 'lucide-react'
+import { ChevronDown, Facebook, Instagram, Linkedin } from 'lucide-react'
 import { motion } from 'framer-motion'
 
 import { LetsChat } from './LetsChat'
-import { CONTACT, LOGO_NAVY, PageKey, SERVICES, SOCIAL } from './site'
+import { CONTACT, PageKey, SERVICES, SOCIAL } from './site'
 
 const ICONS = { Facebook, Instagram, LinkedIn: Linkedin }
 
@@ -61,71 +61,79 @@ export function MobileMenu({ onClose, onHome, onNavigate, onSection }: Props) {
 
   return createPortal(
     <motion.div
-      ref={menuRef}
-      id="mobile-navigation"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Site navigation"
-      initial={{ opacity: 0, y: -12 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -12 }}
-      transition={{ duration: 0.2 }}
-      className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-cream text-navy lg:hidden"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.28 }}
+      className="fixed inset-x-0 bottom-0 top-20 z-[60] bg-navy/55 lg:hidden"
+      onClick={onClose}
     >
-      <div className="grid min-h-20 grid-cols-[1fr_auto_1fr] items-center border-b border-navy/10 px-5 sm:px-8">
-        <button ref={closeRef} type="button" onClick={onClose} aria-label="Close menu" className="justify-self-start rounded-lg p-2 text-navy hover:bg-navy/5">
-          <X aria-hidden="true" className="h-6 w-6" />
-        </button>
-        <img src={LOGO_NAVY} alt="Aquino Accounting" className="h-11 w-auto" />
-      </div>
+      <motion.div
+        ref={menuRef}
+        id="mobile-navigation"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site navigation"
+        initial={{ x: '100%' }}
+        animate={{ x: 0 }}
+        exit={{ x: '100%' }}
+        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+        onClick={(event) => event.stopPropagation()}
+        className="absolute inset-y-0 right-0 flex w-[88vw] flex-col overflow-y-auto bg-cream text-navy shadow-[-16px_0_40px_rgba(0,0,0,0.12)]"
+      >
+        <div className="flex min-h-16 items-center justify-between border-b border-navy/10 px-6 sm:px-8">
+          <span className="font-serif text-xl font-semibold">Menu</span>
+          <button ref={closeRef} type="button" onClick={onClose} className="rounded-lg px-3 py-2 text-sm font-medium text-navy hover:bg-navy/5">Close</button>
+        </div>
 
-      <nav aria-label="Mobile navigation" className="border-b border-navy/10">
-        <button onClick={onHome} className="flex min-h-16 w-full items-center border-b border-navy/10 px-6 text-left text-sm font-semibold uppercase tracking-[0.1em] hover:bg-sage-soft/60 sm:px-8">Home</button>
-        <button
-          onClick={() => setServicesOpen((value) => !value)}
-          aria-expanded={servicesOpen}
-          aria-controls="mobile-services"
-          className="flex min-h-16 w-full items-center justify-between border-b border-navy/10 px-6 text-left text-sm font-semibold uppercase tracking-[0.1em] hover:bg-sage-soft/60 sm:px-8"
-        >
-          Services <ChevronDown aria-hidden="true" className={`h-5 w-5 transition-transform ${servicesOpen ? 'rotate-180' : ''}`} />
-        </button>
-        {servicesOpen && (
-          <div id="mobile-services" className="bg-sage-soft/40">
-            {SERVICES.map((service) => (
-              <button
-                key={service.key}
-                onClick={() => onNavigate(service.key)}
-                disabled={!service.ready}
-                className="flex min-h-14 w-full items-center justify-between gap-4 border-b border-navy/10 px-8 py-3 text-left text-sm text-navy disabled:opacity-50 sm:px-12"
-              >
-                {service.name}
-                {!service.ready && <span className="shrink-0 text-xs">Coming soon</span>}
-              </button>
-            ))}
+        <nav aria-label="Mobile navigation" className="border-b border-navy/10">
+          <button onClick={onHome} className="flex min-h-16 w-full items-center border-b border-navy/10 px-6 text-left text-sm font-semibold uppercase tracking-[0.1em] hover:bg-sage-soft/60 sm:px-8">Home</button>
+          <button
+            onClick={() => setServicesOpen((value) => !value)}
+            aria-expanded={servicesOpen}
+            aria-controls="mobile-services"
+            className="flex min-h-16 w-full items-center justify-between border-b border-navy/10 px-6 text-left text-sm font-semibold uppercase tracking-[0.1em] hover:bg-sage-soft/60 sm:px-8"
+          >
+            Services <ChevronDown aria-hidden="true" className={`h-5 w-5 transition-transform ${servicesOpen ? 'rotate-180' : ''}`} />
+          </button>
+          {servicesOpen && (
+            <div id="mobile-services" className="bg-sage-soft/40">
+              {SERVICES.map((service) => (
+                <button
+                  key={service.key}
+                  onClick={() => onNavigate(service.key)}
+                  disabled={!service.ready}
+                  className="flex min-h-14 w-full items-center justify-between gap-4 border-b border-navy/10 px-8 py-3 text-left text-sm text-navy disabled:opacity-50 sm:px-12"
+                >
+                  {service.name}
+                  {!service.ready && <span className="shrink-0 text-xs">Coming soon</span>}
+                </button>
+              ))}
+            </div>
+          )}
+          <button onClick={() => onSection('about')} className="flex min-h-16 w-full items-center border-b border-navy/10 px-6 text-left text-sm font-semibold uppercase tracking-[0.1em] hover:bg-sage-soft/60 sm:px-8">About</button>
+          <button onClick={() => onSection('team')} className="flex min-h-16 w-full items-center border-b border-navy/10 px-6 text-left text-sm font-semibold uppercase tracking-[0.1em] hover:bg-sage-soft/60 sm:px-8">Meet the team</button>
+          <button onClick={() => onSection('contact')} className="flex min-h-16 w-full items-center px-6 text-left text-sm font-semibold uppercase tracking-[0.1em] hover:bg-sage-soft/60 sm:px-8">Contact</button>
+        </nav>
+
+        <div className="mt-auto space-y-7 px-6 pb-8 pt-10 sm:px-8">
+          <LetsChat className="w-full justify-center" />
+          <div className="space-y-2 text-sm">
+            <a href={`mailto:${CONTACT.email}`} className="block break-all text-navy/80 underline decoration-sage underline-offset-4">{CONTACT.email}</a>
+            <a href={CONTACT.phoneHref} className="block text-navy/80">{CONTACT.phoneDisplay}</a>
           </div>
-        )}
-        <button onClick={() => onSection('about')} className="flex min-h-16 w-full items-center border-b border-navy/10 px-6 text-left text-sm font-semibold uppercase tracking-[0.1em] hover:bg-sage-soft/60 sm:px-8">About</button>
-        <button onClick={() => onSection('team')} className="flex min-h-16 w-full items-center border-b border-navy/10 px-6 text-left text-sm font-semibold uppercase tracking-[0.1em] hover:bg-sage-soft/60 sm:px-8">Meet the team</button>
-        <button onClick={() => onSection('contact')} className="flex min-h-16 w-full items-center px-6 text-left text-sm font-semibold uppercase tracking-[0.1em] hover:bg-sage-soft/60 sm:px-8">Contact</button>
-      </nav>
-
-      <div className="mt-auto space-y-7 px-6 pb-8 pt-10 sm:px-8">
-        <LetsChat className="w-full justify-center" />
-        <div className="space-y-2 text-sm">
-          <a href={`mailto:${CONTACT.email}`} className="block break-all text-navy/80 underline decoration-sage underline-offset-4">{CONTACT.email}</a>
-          <a href={CONTACT.phoneHref} className="block text-navy/80">{CONTACT.phoneDisplay}</a>
+          <div className="flex items-center gap-3">
+            {SOCIAL.map((social) => {
+              const Icon = ICONS[social.name]
+              return (
+                <a key={social.name} href={social.href} aria-label={social.name} className="flex h-11 w-11 items-center justify-center rounded-full border border-navy/20 text-navy hover:bg-sage-soft">
+                  <Icon aria-hidden="true" className="h-5 w-5" />
+                </a>
+              )
+            })}
+          </div>
         </div>
-        <div className="flex items-center gap-3">
-          {SOCIAL.map((social) => {
-            const Icon = ICONS[social.name]
-            return (
-              <a key={social.name} href={social.href} aria-label={social.name} className="flex h-11 w-11 items-center justify-center rounded-full border border-navy/20 text-navy hover:bg-sage-soft">
-                <Icon aria-hidden="true" className="h-5 w-5" />
-              </a>
-            )
-          })}
-        </div>
-      </div>
+      </motion.div>
     </motion.div>,
     document.body,
   )

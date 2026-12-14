@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react'
-import { ChevronDown, Menu } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 
 import { LetsChat } from './LetsChat'
@@ -28,7 +28,7 @@ export function Header({ current, onNavigate }: Props) {
   }
 
   return (
-    <header className="sticky top-0 z-30 border-b border-navy/10 bg-cream/95 backdrop-blur">
+    <header className={`sticky top-0 border-b border-navy/10 bg-cream/95 backdrop-blur ${mobile ? 'z-[70]' : 'z-30'}`}>
       <div className="mx-auto flex h-20 max-w-[1320px] items-center justify-between gap-6 px-5 sm:px-8">
         <button onClick={() => go('home')} aria-label="Aquino Accounting & Advising, home" className="shrink-0">
           <img src={LOGO_NAVY} alt="Aquino Accounting" className="h-[52px] w-auto" />
@@ -87,13 +87,17 @@ export function Header({ current, onNavigate }: Props) {
             <LetsChat size="sm" />
           </div>
             <button
-              onClick={() => setMobile(true)}
-              aria-label="Open menu"
+              onClick={() => setMobile((value) => !value)}
+              aria-label={mobile ? 'Close menu' : 'Open menu'}
               aria-expanded={mobile}
               aria-controls="mobile-navigation"
               className="rounded-lg p-2 text-navy hover:bg-navy/5 lg:hidden"
             >
-              <Menu className="h-6 w-6" />
+              <span aria-hidden="true" className="relative block h-6 w-6">
+                <span className={`absolute left-[3px] top-[5px] h-0.5 w-[18px] bg-current transition-transform duration-300 ${mobile ? 'translate-y-[6px] rotate-45' : ''}`} />
+                <span className={`absolute left-[3px] top-[11px] h-0.5 w-[18px] bg-current transition-[opacity,transform] duration-300 ${mobile ? 'scale-x-0 opacity-0' : ''}`} />
+                <span className={`absolute left-[3px] top-[17px] h-0.5 w-[18px] bg-current transition-transform duration-300 ${mobile ? '-translate-y-[6px] -rotate-45' : ''}`} />
+              </span>
             </button>
         </div>
       </div>
