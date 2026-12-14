@@ -51,12 +51,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--color-blush); o
 .service-tile-media { transition: transform 750ms cubic-bezier(.22,1,.36,1); }
 .service-tile:hover .service-tile-media,
 .service-tile:focus-within .service-tile-media { transform: scale(1.06); }
-.service-row { grid-template-columns: 1fr; }
-@media (min-width: 640px) and (max-width: 1023px) {
-  .service-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .service-row-1 .service-tile:first-child,
-  .service-row-2 .service-tile:last-child { grid-column: 1 / -1; }
-}
+.service-carousel { scrollbar-width: none; }
+.service-carousel::-webkit-scrollbar { display: none; }
+.service-carousel:focus-visible { outline: 3px solid var(--color-blush); outline-offset: 3px; }
 @media (min-width: 1024px) {
   .service-row { transition: grid-template-columns 650ms cubic-bezier(.22,1,.36,1); }
   .service-row-1 { height: 380px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); }

@@ -85,7 +85,21 @@ export default function Home(props: Props) {
             </p>
           </div>
 
-          <div className="mt-12 space-y-4 lg:mt-14 lg:space-y-5">
+          <div className="mt-12 lg:hidden">
+            <p className="mb-4 text-sm font-medium text-navy/70">Swipe to explore services →</p>
+            <ul aria-label="Services, scroll horizontally" tabIndex={0} className="service-carousel flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-4 touch-pan-x">
+              {TILES.map((tile, index) => (
+                <ServiceCard
+                  key={tile.key}
+                  tile={tile}
+                  index={index}
+                  onNavigate={onNavigate}
+                  className="h-[330px] shrink-0 basis-[86%] snap-start sm:basis-[48%] md:basis-[42%]"
+                />
+              ))}
+            </ul>
+          </div>
+          <div className="hidden lg:mt-14 lg:block lg:space-y-5">
             {[TILES.slice(0, 3), TILES.slice(3)].map((row, rowIndex) => (
               <ServiceRow key={rowIndex} row={row} rowIndex={rowIndex} onNavigate={onNavigate} />
             ))}
@@ -191,12 +205,13 @@ function ServiceRow({ row, rowIndex, onNavigate }: { row: typeof TILES; rowIndex
   )
 }
 
-function ServiceCard({ tile, index, onNavigate, onMouseEnter, onFocus }: {
+function ServiceCard({ tile, index, onNavigate, onMouseEnter, onFocus, className = '' }: {
   tile: typeof TILES[number]
   index: number
   onNavigate?: (to: PageKey) => void
-  onMouseEnter: () => void
-  onFocus: () => void
+  onMouseEnter?: () => void
+  onFocus?: () => void
+  className?: string
 }) {
   const service = SERVICES.find((item) => item.key === tile.key)!
   const featured = tile.key === 'nonprofit'
@@ -213,7 +228,7 @@ function ServiceCard({ tile, index, onNavigate, onMouseEnter, onFocus }: {
     </>
   )
   return (
-    <li onMouseEnter={onMouseEnter} onFocus={onFocus} className="service-tile relative min-w-0 min-h-[270px] overflow-hidden rounded-2xl bg-navy text-cream">
+    <li onMouseEnter={onMouseEnter} onFocus={onFocus} className={`service-tile relative min-w-0 min-h-[270px] overflow-hidden rounded-2xl bg-navy text-cream ${className}`}>
       <img src={tile.image} alt="" aria-hidden="true" className="service-tile-media pointer-events-none absolute inset-0 h-full w-full object-cover" />
       <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/75 to-navy/45" />
       {service.ready ? (
