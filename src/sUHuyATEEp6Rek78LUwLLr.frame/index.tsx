@@ -265,10 +265,10 @@ const TILES: { key: PageKey; title: string; line: string; image: string }[] = [
 ]
 
 const TEAM = [
-  { name: 'Luz Aquino-Darezzi', initials: 'LA', role: 'Founder, IRS-licensed Enrolled Agent', photo: '/images/team-luz.png' },
-  { name: 'Andrew Darezzi', initials: 'AD', role: 'Automation Solutions Lead, leads our cybersecurity', photo: '/images/team-andrew.png' },
-  { name: 'Rebeca Lopez', initials: 'RL', role: 'Bookkeeping & Tax', photo: '/images/team-rebeca.png' },
-  { name: 'Chris Perez', initials: 'CP', role: 'Automation & Accounting Assistant', photo: '/images/team-chris.png' },
+  { name: 'Luz Aquino-Darezzi', initials: 'LA', role: 'Founder, IRS-licensed Enrolled Agent', photo: '/images/team-luz-upscaled.png' },
+  { name: 'Andrew Darezzi', initials: 'AD', role: 'Automation Solutions Lead, leads our cybersecurity', photo: '/images/team-andrew-upscaled.png' },
+  { name: 'Rebeca Lopez', initials: 'RL', role: 'Bookkeeping & Tax', photo: '/images/team-rebeca-upscaled.png' },
+  { name: 'Chris Perez', initials: 'CP', role: 'Automation & Accounting Assistant', photo: '/images/team-chris-upscaled.png' },
 ]
 
 const REVIEWS = [
