@@ -80,9 +80,7 @@ export default function Home(props: Props) {
               The people behind the numbers
               <span aria-hidden="true" className="hidden h-px w-10 bg-[#758653] sm:block" />
             </p>
-            <h2 className="mt-4 font-serif text-5xl font-semibold tracking-tight text-navy sm:text-6xl lg:text-7xl">
-              Meet the <span className="relative inline-block italic text-[#667b4f] after:absolute after:-bottom-1 after:left-[4%] after:h-1 after:w-[92%] after:-rotate-3 after:rounded-full after:bg-sage">Team</span>
-            </h2>
+            <h2 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-navy sm:text-[48px]">Meet the team</h2>
           </div>
           <ul className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
             {TEAM.map((person, index) => <TeamCard key={person.name} person={person} index={index} />)}
