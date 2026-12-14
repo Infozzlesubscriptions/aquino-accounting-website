@@ -99,25 +99,6 @@ export default function Home(props: Props) {
         </div>
       </section>
 
-      {/* Team */}
-      <section id="team" className="relative isolate overflow-hidden bg-[#f8f6ef] px-5 py-20 sm:px-8 lg:py-28">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-52 -z-10 h-[420px] w-[420px] rounded-full bg-sage/15 lg:h-[640px] lg:w-[640px]" />
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-64 -left-48 -z-10 h-[480px] w-[480px] rounded-full bg-tan/15" />
-        <div className="mx-auto max-w-[1320px]">
-          <div className="text-center">
-            <p className="flex items-center justify-center gap-4 text-[11px] font-semibold uppercase tracking-[0.26em] text-navy sm:text-sm">
-              <span aria-hidden="true" className="hidden h-px w-10 bg-[#758653] sm:block" />
-              The people behind the numbers
-              <span aria-hidden="true" className="hidden h-px w-10 bg-[#758653] sm:block" />
-            </p>
-            <h2 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-navy sm:text-[48px]">Meet the team</h2>
-          </div>
-          <ul className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
-            {TEAM.map((person, index) => <TeamCard key={person.name} person={person} index={index} />)}
-          </ul>
-        </div>
-      </section>
-
       {/* Security + AI */}
       <section className="bg-tan-soft/35 px-5 py-20 sm:px-8 lg:py-28">
         <div className="mx-auto grid max-w-[1320px] gap-5 md:grid-cols-2 lg:gap-6">
@@ -218,38 +199,6 @@ function ServiceCard({ tile, index, onNavigate, onMouseEnter, onFocus }: {
   )
 }
 
-function TeamCard({ person, index }: { person: typeof TEAM[number]; index: number }) {
-  const [flipped, setFlipped] = useState(false)
-  return (
-    <li className="mx-auto aspect-[3/4] w-full max-w-sm min-w-0 lg:max-w-none">
-      <button
-        type="button"
-        aria-label={`${person.name}, ${person.role}. Flip card to ${flipped ? 'show portrait' : 'show details'}.`}
-        aria-pressed={flipped}
-        onClick={() => setFlipped((previous) => !previous)}
-        className={`team-flip group block h-full w-full rounded-[28px] text-left shadow-[0_16px_34px_rgba(22,50,74,0.12)] ${flipped ? 'is-flipped' : ''}`}
-      >
-        <span className="team-flip-inner">
-          <span className={`team-flip-face team-flip-front border-[3px] border-cream ${index % 2 ? 'bg-sage-soft' : 'bg-tan-soft'}`}>
-            <img src={person.photo} alt="" className="block h-[calc(100%-118px)] w-full object-cover object-center" />
-            <span className="absolute inset-x-[-1px] bottom-[-1px] flex min-h-[118px] flex-col items-center justify-center rounded-[27px] bg-cream px-3 py-5 text-center shadow-[0_-8px_22px_rgba(22,50,74,0.06)]">
-              <span className="font-serif text-lg font-semibold leading-tight text-navy sm:text-xl xl:text-[22px]">{person.name}</span>
-              <span className="mt-2 text-[10px] font-semibold uppercase leading-relaxed tracking-[0.16em] text-ink/65 xl:text-[11px]">{person.role}</span>
-              <span aria-hidden="true" className="mt-3 h-[3px] w-10 rounded-full bg-[#88985d]" />
-            </span>
-          </span>
-          <span className="team-flip-face team-flip-back flex flex-col items-center justify-center border-[3px] border-cream bg-navy px-5 text-center text-cream sm:px-6">
-            <span aria-hidden="true" className="mb-6 flex h-16 w-16 items-center justify-center rounded-full border border-sage/60 font-serif text-2xl text-sage">{person.initials}</span>
-            <span className="font-serif text-2xl font-semibold leading-tight">{person.name}</span>
-            <span className="mt-4 text-xs uppercase leading-relaxed tracking-[0.14em] text-cream/80">{person.role}</span>
-            <span aria-hidden="true" className="mt-7 h-[3px] w-10 rounded-full bg-sage" />
-          </span>
-        </span>
-      </button>
-    </li>
-  )
-}
-
 export const args = {
   videoSrc: '',
   flagReviewerNames: true,
@@ -306,13 +255,6 @@ const TILES: { key: PageKey; title: string; line: string; image: string }[] = [
   { key: 'payroll', title: 'Payroll & Sales Tax', line: 'Run for you through Gusto, ADP, Paychex, or QuickBooks Payroll.', image: '/images/service-payroll.jpg' },
   { key: 'advisory', title: 'Advisory & Fractional CFO', line: 'A dedicated finance partner in your corner.', image: '/images/service-advisory.jpg' },
   { key: 'automation', title: 'Accounting Automation', line: 'Less busywork, more output.', image: '/images/service-automation.jpg' },
-]
-
-const TEAM = [
-  { name: 'Luz Aquino-Darezzi', initials: 'LA', role: 'Founder, IRS-licensed Enrolled Agent', photo: '/images/team-luz-upscaled.png' },
-  { name: 'Andrew Darezzi', initials: 'AD', role: 'Automation Solutions Lead, leads our cybersecurity', photo: '/images/team-andrew-upscaled.png' },
-  { name: 'Rebeca Lopez', initials: 'RL', role: 'Bookkeeping & Tax', photo: '/images/team-rebeca-upscaled.png' },
-  { name: 'Chris Perez', initials: 'CP', role: 'Automation & Accounting Assistant', photo: '/images/team-chris-upscaled.png' },
 ]
 
 const REVIEWS = [
