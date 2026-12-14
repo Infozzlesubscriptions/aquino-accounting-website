@@ -41,20 +41,20 @@ export function HeroVideo({ videoSrc }: { videoSrc: string }) {
       )}
       <div className="absolute inset-0 -z-10 bg-navy/60" />
 
-      <div className="mx-auto w-full max-w-6xl px-5 py-8 sm:px-8 sm:py-10">
+      <div className="hero-content mx-auto w-full max-w-[1320px] px-5 py-8 sm:px-8 sm:py-10">
         <div className="max-w-2xl">
-          <h1 className="font-serif text-[44px] font-semibold leading-[1.04] tracking-tight text-cream sm:text-6xl lg:text-7xl">
+          <h1 className="hero-headline font-serif text-[44px] font-semibold leading-[1.04] tracking-tight text-cream sm:text-6xl lg:text-7xl">
             The finance partner for your mission.
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-cream/90 sm:text-xl">
+          <p className="hero-lede mt-6 max-w-xl text-lg leading-relaxed text-cream/90 sm:text-xl">
             Bookkeeping, payroll, tax, and advisory for nonprofits and small businesses, serving clients all throughout the US.
           </p>
-          <p className="mt-5 max-w-xl border-l-2 border-sage pl-4 text-[15px] italic leading-relaxed text-cream/80" lang="es">
+          <p className="hero-spanish mt-5 max-w-xl border-l-2 border-sage pl-4 text-[15px] italic leading-relaxed text-cream/80" lang="es">
             Atendemos a organizaciones sin fines de lucro en todo el país, con el mismo cuidado en español.
           </p>
         </div>
 
-        <div className="mt-10 flex flex-col gap-6 border-t border-cream/20 pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <div className="hero-bottom mt-10 flex flex-col gap-6 border-t border-cream/20 pt-8 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
             <LetsChat size="lg" />
             <div>

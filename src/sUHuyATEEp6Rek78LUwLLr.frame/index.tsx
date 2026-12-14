@@ -21,7 +21,7 @@ export default function Home(props: Props) {
 
       {/* What we do */}
       <section id="services" className="bg-navy text-cream">
-        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+        <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-28">
           <div className="grid gap-6 md:grid-cols-[1.3fr_1fr] md:items-end md:gap-14">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sage">What we do</p>
@@ -46,7 +46,7 @@ export default function Home(props: Props) {
       </section>
 
       {/* Tailored to your mission / business */}
-      <section className="mx-auto max-w-6xl space-y-24 px-5 py-20 sm:px-8 lg:space-y-32 lg:py-28">
+      <section className="mx-auto max-w-[1320px] space-y-24 px-5 py-20 sm:px-8 lg:space-y-32 lg:py-28">
         <Feature
            image="/images/nonprofit-preview.jpg"
            alt="Two people reviewing financial documents together"
@@ -71,19 +71,19 @@ export default function Home(props: Props) {
 
       {/* Team */}
       <section id="team" className="bg-tan-soft px-4 py-20 sm:px-8 lg:py-28">
-        <div className="mx-auto max-w-7xl rounded-[28px] bg-cream px-5 py-12 shadow-[0_20px_55px_rgba(22,50,74,0.07)] sm:px-10 lg:px-14 lg:py-16">
+        <div className="mx-auto max-w-[1320px] rounded-[28px] bg-cream px-5 py-12 shadow-[0_20px_55px_rgba(22,50,74,0.07)] sm:px-10 lg:px-14 lg:py-16">
           <div className="text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy/60">The people behind the numbers</p>
             <h2 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-navy sm:text-[48px]">Meet the team</h2>
           </div>
-          <ul className="mt-11 grid grid-cols-2 gap-3 sm:gap-5 lg:mt-14 lg:grid-cols-4">
+          <ul className="mt-11 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:mt-14 lg:grid-cols-4">
             {TEAM.map((person, index) => <TeamCard key={person.name} person={person} index={index} />)}
           </ul>
         </div>
       </section>
 
       {/* Security + AI */}
-      <section className="mx-auto grid max-w-6xl gap-14 px-5 py-20 sm:px-8 md:grid-cols-2 lg:gap-20 lg:py-28">
+      <section className="mx-auto grid max-w-[1320px] gap-14 px-5 py-20 sm:px-8 md:grid-cols-2 lg:gap-20 lg:py-28">
         <div>
           <Lock className="h-6 w-6 text-navy" />
           <h2 className="mt-5 font-serif text-3xl font-semibold text-navy">Your data, protected</h2>

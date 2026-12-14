@@ -12,7 +12,7 @@ const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
 export function Footer({ onNavigate }: { onNavigate?: (to: PageKey) => void }) {
   return (
     <footer id="contact" className="bg-navy text-cream">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1.3fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-[1320px] gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1.3fr_1fr_1fr]">
         <div className="space-y-5">
           <div className="inline-block rounded-xl bg-cream px-5 py-4">
             <img src={LOGO_NAVY} alt="Aquino Accounting" className="h-9 w-auto" />
@@ -77,7 +77,7 @@ export function Footer({ onNavigate }: { onNavigate?: (to: PageKey) => void }) {
         </div>
       </div>
       <div className="border-t border-cream/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-xs text-cream/60 sm:flex-row sm:justify-between sm:px-8">
+        <div className="mx-auto flex max-w-[1320px] flex-col gap-2 px-5 py-6 text-xs text-cream/60 sm:flex-row sm:justify-between sm:px-8">
           <p>© 2026 J2 LAD Inc. dba Aquino Accounting & Advising Inc</p>
           <p>Luz Aquino-Darezzi, IRS-licensed Enrolled Agent</p>
         </div>

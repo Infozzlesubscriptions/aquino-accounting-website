@@ -17,7 +17,7 @@ export function Testimonials({ reviews, flagNames }: { reviews: Review[]; flagNa
   return (
     <section id="reviews" aria-labelledby="reviews-heading" className="relative overflow-hidden bg-tan-soft py-20 lg:py-28">
 
-      <div className="relative mx-auto max-w-6xl px-5 text-center sm:px-8">
+      <div className="relative mx-auto max-w-[1320px] px-5 text-center sm:px-8">
         <h2 id="reviews-heading" className="font-serif text-4xl font-semibold tracking-tight text-navy sm:text-[44px]">
           What clients say
         </h2>

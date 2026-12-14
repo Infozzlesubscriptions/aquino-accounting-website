@@ -27,7 +27,7 @@ export function Header({ current, onNavigate }: Props) {
 
   return (
     <header className="sticky top-0 z-30 border-b border-navy/10 bg-cream/95 backdrop-blur">
-      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
+      <div className="mx-auto flex h-20 max-w-[1320px] items-center justify-between gap-6 px-5 sm:px-8">
         <button onClick={() => go('home')} aria-label="Aquino Accounting & Advising, home" className="shrink-0">
           <img src={LOGO_NAVY} alt="Aquino Accounting" className="h-[52px] w-auto" />
         </button>

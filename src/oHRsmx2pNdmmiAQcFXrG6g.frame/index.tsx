@@ -15,7 +15,7 @@ export default function NonprofitForm990(props: Props) {
       <Header current="nonprofit" onNavigate={onNavigate} />
 
       {/* Hero */}
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-14 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pb-28 lg:pt-20">
+      <section className="mx-auto grid max-w-[1320px] items-center gap-12 px-5 pb-20 pt-14 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pb-28 lg:pt-20">
         <div>
           <p className="text-[15px] font-semibold text-navy/70">
             Nonprofit Accounting and Form 990 Preparation
@@ -38,7 +38,7 @@ export default function NonprofitForm990(props: Props) {
 
       {/* What we handle */}
       <section className="border-t border-navy/10 bg-white/60">
-        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:py-28">
+        <div className="mx-auto grid max-w-[1320px] gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:py-28">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <h2 className="font-serif text-4xl font-semibold tracking-tight text-navy sm:text-[44px]">
               What we handle, start to finish
@@ -75,7 +75,7 @@ export default function NonprofitForm990(props: Props) {
       </section>
 
       {/* Who + How */}
-      <section className="mx-auto grid max-w-6xl gap-14 px-5 py-20 sm:px-8 md:grid-cols-2 lg:gap-20 lg:py-28">
+      <section className="mx-auto grid max-w-[1320px] gap-14 px-5 py-20 sm:px-8 md:grid-cols-2 lg:gap-20 lg:py-28">
         <div>
           <h2 className="font-serif text-3xl font-semibold text-navy">Who this is for</h2>
           <p className="mt-4 text-lg leading-relaxed text-ink/80">
@@ -91,7 +91,7 @@ export default function NonprofitForm990(props: Props) {
       </section>
 
       {/* CTA */}
-      <section className="mx-auto max-w-6xl px-5 pb-24 sm:px-8">
+      <section className="mx-auto max-w-[1320px] px-5 pb-24 sm:px-8">
         <div className="flex flex-col items-start gap-8 rounded-3xl bg-tan-soft p-8 sm:p-12 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-5">
             <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-4 border-tan bg-cream font-serif text-xl text-navy">
