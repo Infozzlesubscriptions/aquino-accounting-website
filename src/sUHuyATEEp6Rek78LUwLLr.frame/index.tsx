@@ -100,9 +100,9 @@ export default function Home(props: Props) {
       </section>
 
       {/* Security + AI */}
-      <section className="bg-tan-soft/35 px-5 py-20 sm:px-8 lg:py-28">
+      <section className="bg-navy px-5 py-20 sm:px-8 lg:py-28">
         <div className="mx-auto grid max-w-[1320px] gap-5 md:grid-cols-2 lg:gap-6">
-          <article className="relative isolate flex min-h-[390px] flex-col overflow-hidden rounded-[28px] bg-navy p-8 text-cream shadow-[0_16px_40px_rgba(22,50,74,0.1)] sm:p-10 lg:p-12">
+          <article className="relative isolate flex min-h-[390px] flex-col overflow-hidden rounded-[28px] border border-cream/10 bg-navy-soft p-8 text-cream shadow-[0_16px_40px_rgba(0,0,0,0.12)] sm:p-10 lg:p-12">
             <div aria-hidden="true" className="pointer-events-none absolute -right-28 -top-32 -z-10 h-80 w-80 rounded-full border-[70px] border-sage/10" />
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-sage/50 bg-sage/10">
               <Lock aria-hidden="true" className="h-7 w-7 text-sage" />
