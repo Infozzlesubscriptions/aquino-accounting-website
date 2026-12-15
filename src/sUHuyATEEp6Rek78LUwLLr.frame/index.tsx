@@ -3,6 +3,7 @@ import { ArrowUpRight, Lock, Play } from 'lucide-react'
 
 import { Header } from '../shared/site/Header'
 import { Footer } from '../shared/site/Footer'
+import { LetsChat } from '../shared/site/LetsChat'
 import { HeroVideo } from './components/HeroVideo'
 import { Testimonials } from './components/Testimonials'
 import { PageKey, SERVICES } from '../shared/site/site'
@@ -68,8 +69,8 @@ export default function Home(props: Props) {
                 <p>Our small team brings a collaborative, relationship-focused approach to individual and business tax preparation, bookkeeping and financial advisory services. We don’t just crunch the numbers; we become your trusted financial partner!</p>
                 <p>To us, being a boutique firm means taking the time to understand your situation, explaining things clearly, and helping you feel comfortable asking questions. Whether you’re preparing your personal taxes, growing a business, or managing a nonprofit, we want you to feel supported, not overwhelmed.</p>
                 <p>Our goal is simple: to help you stay organized and compliant, understand your finances, and move forward with greater confidence.</p>
-                <p className="font-semibold text-navy">Let’s talk about how we can support you.</p>
               </div>
+              <LetsChat size="lg" className="mt-6 w-full max-w-[480px] justify-center lg:w-auto" />
             </div>
           </div>
         </div>
@@ -89,7 +90,7 @@ export default function Home(props: Props) {
               <li key={person.name} className="flex min-h-[220px] shrink-0 basis-[82%] snap-start flex-col items-center justify-center rounded-[28px] border border-navy/10 bg-cream px-6 py-6 text-center shadow-[0_16px_34px_rgba(22,50,74,0.06)] sm:basis-[45%] lg:min-h-[250px] lg:shrink lg:basis-auto lg:py-10">
                 <span aria-hidden="true" className="flex h-16 w-16 items-center justify-center rounded-full bg-sage-soft font-serif text-xl font-semibold text-navy">{person.initials}</span>
                 <h3 className="mt-4 font-serif text-2xl font-semibold text-navy lg:mt-6">{person.name}</h3>
-                <p className="mt-3 max-w-[28ch] text-sm leading-relaxed text-ink/70">{person.role}</p>
+                <p className="mt-3 max-w-[28ch] whitespace-pre-line text-sm leading-relaxed text-ink/70">{person.role}</p>
                 <span aria-hidden="true" className="mt-4 h-[3px] w-10 rounded-full bg-sage lg:mt-6" />
               </li>
             ))}
@@ -148,7 +149,7 @@ export default function Home(props: Props) {
             link="Nonprofit Accounting & Form 990"
             onLink={() => onNavigate?.('nonprofit')}
           >
-            Education, mentoring, and youth-serving organizations are our specialty, wherever they are. Restricted funds tracked properly. A Form 990 that is a filing, not a fire drill.
+            Education, mentoring, and youth-serving organizations are our specialty, wherever they are. Restricted funds tracked properly. <br className="hidden lg:block" />A Form 990 that is a filing, not a fire drill.
           </Feature>
         </div>
       </section>
@@ -323,16 +324,16 @@ function Feature({
 }
 
 const TILES: { key: PageKey; title: string; image: string }[] = [
-  { key: 'nonprofit', title: 'Nonprofit Accounting & Form 990 Preparation', image: '/images/service-nonprofit.jpg' },
+  { key: 'nonprofit', title: 'Nonprofit Accounting & Form 990', image: '/images/service-nonprofit.jpg' },
   { key: 'tax', title: 'Tax Preparation', image: '/images/service-tax.jpg' },
   { key: 'bookkeeping', title: 'Bookkeeping', image: '/images/service-bookkeeping.jpg' },
-  { key: 'payroll', title: 'Payroll & Sales Tax', image: '/images/service-payroll.jpg' },
+  { key: 'payroll', title: 'Payroll Services', image: '/images/service-payroll.jpg' },
   { key: 'advisory', title: 'Advisory & Fractional CFO', image: '/images/service-advisory.jpg' },
-  { key: 'automation', title: 'Accounting Automation', image: '/images/service-automation.jpg' },
+  { key: 'automation', title: 'Process Optimization and AI Automation', image: '/images/service-automation.jpg' },
 ]
 
 const TEAM = [
-  { name: 'Andrew Darezzi', initials: 'AD', role: 'Automation Solutions Lead, leads our cybersecurity' },
+  { name: 'Andrew Darezzi', initials: 'AD', role: 'Automation Solutions Lead,\nleads our cybersecurity' },
   { name: 'Rebeca Lopez', initials: 'RL', role: 'Bookkeeping & Tax' },
   { name: 'Chris Perez', initials: 'CP', role: 'Automation & Accounting Assistant' },
 ]
@@ -344,7 +345,7 @@ const REVIEWS = [
     text: 'I truly appreciate Aquino Accounting for providing us with not only great financial service, but for guiding us with some of the best financial advice. I manage two non profits and Aquino Accounting has been pivotal in helping us develop a sound financial picture for both businesses.',
   },
   {
-    name: 'John Habbouch',
+    name: 'John Habak',
     confirmed: true,
     text: 'I had the pleasure of working with Luz when our company needed urgent accounting support to close the books across several of our entities. Luz was able to step in, ramp up very quickly and manage the accounting processes for the businesses with no interruptions.',
   },

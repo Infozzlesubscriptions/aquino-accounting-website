@@ -22,12 +22,7 @@ export function Testimonials({ reviews, flagNames }: { reviews: Review[]; flagNa
         <h2 id="reviews-heading" className="font-serif text-4xl font-semibold tracking-tight text-navy sm:text-[44px]">
           What clients say
         </h2>
-        <div className="mt-4 flex flex-col items-center justify-center gap-2 sm:flex-row sm:gap-3">
-          <div className="flex gap-0.5 text-blush-deep" aria-label="5 out of 5 stars">
-            {[0, 1, 2, 3, 4].map((i) => <Star key={i} aria-hidden="true" className="h-4 w-4 fill-current" />)}
-          </div>
-          <p className="text-[15px] text-ink/75">Serving nonprofits and small businesses since 2017. Rated 5.0 on Google.</p>
-        </div>
+        <p className="mt-4 text-[15px] text-ink/75">Serving nonprofits and small businesses since 2017. Rated 5.0 on Google.</p>
       </div>
 
       <div className="relative mt-8 sm:mt-16">

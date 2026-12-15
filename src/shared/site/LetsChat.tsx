@@ -9,9 +9,9 @@ export function LetsChat({ size = 'md', className = '' }: { size?: 'sm' | 'md' |
     md: 'px-6 py-3 text-[15px]',
     lg: 'px-7 py-3.5 text-base',
   }
-  const classes = `group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-blush font-semibold text-navy transition-[background-color,transform] duration-150 ease-out hover:bg-blush-deep active:scale-[0.98] ${sizes[size]} ${className}`
+  const classes = `group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-blush font-semibold text-navy transition-[background-color,box-shadow,transform] duration-200 ease-out hover:bg-blush-deep hover:shadow-[0_8px_18px_rgba(22,50,74,0.18)] enabled:hover:-translate-y-0.5 active:scale-[0.98] ${sizes[size]} ${className}`
   if (!BOOKINGS_URL) return (
-    <button type="button" disabled title="Microsoft Bookings link pending" className={`${classes} cursor-not-allowed opacity-75`}>
+    <button type="button" disabled title="Microsoft Bookings link pending" className={`${classes} cursor-default`}>
       Let's Chat <ArrowRight className="h-4 w-4" />
     </button>
   )
