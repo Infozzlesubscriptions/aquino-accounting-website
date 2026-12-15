@@ -29,7 +29,7 @@ export function HeroVideo({ videoSrc }: { videoSrc: string }) {
         <video
           ref={ref}
           src={videoSrc}
-          poster="/images/hero-preview.jpg"
+          poster="/images/cozy-home-office-hero.png"
           autoPlay
           muted
           loop
@@ -37,20 +37,20 @@ export function HeroVideo({ videoSrc }: { videoSrc: string }) {
           className="absolute inset-0 -z-10 h-full w-full object-cover"
         />
       ) : (
-        <img src="/images/hero-preview.jpg" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+        <img src="/images/cozy-home-office-hero.png" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover object-[40%_center] lg:translate-x-[5%] lg:scale-[1.14] lg:object-center" />
       )}
       <div className="absolute inset-0 -z-10 bg-navy/60" />
 
       <div className="hero-content mx-auto w-full max-w-[1320px] px-5 py-8 sm:px-8 sm:py-10">
         <div className="max-w-2xl">
-          <h1 className="hero-headline font-serif text-[44px] font-semibold leading-[1.04] tracking-tight text-cream sm:text-6xl lg:text-7xl">
-            The finance partner for your mission.
+          <h1 className="hero-headline font-serif text-[46px] font-semibold leading-[1.04] tracking-tight text-cream sm:text-[62px] lg:text-[74px]">
+            The finance partner<br className="hidden sm:block" />{' '}for your mission.
           </h1>
           <p className="hero-lede mt-6 max-w-xl text-lg leading-relaxed text-cream/90 sm:text-xl">
             Bookkeeping, payroll, tax, and advisory for nonprofits and small businesses, serving clients all throughout the US.
           </p>
           <p lang="es" className="mt-4 max-w-xl text-sm italic leading-relaxed text-cream/90 sm:text-base">
-            Atendemos a organizaciones sin fines de lucro en todo el país, con el mismo cuidado en español.
+            Atendemos a organizaciones sin fines de lucro en todo el país,<br className="hidden sm:block" />{' '}con el mismo cuidado en español.
           </p>
         </div>
 
