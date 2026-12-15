@@ -1,4 +1,5 @@
-import React from 'react'
+import React, { useState } from 'react'
+import { ChevronDown } from 'lucide-react'
 
 import { Header } from '../shared/site/Header'
 import { Footer } from '../shared/site/Footer'
@@ -9,6 +10,7 @@ type Props = Partial<typeof args> & { onNavigate?: (to: PageKey) => void }
 
 export default function NonprofitForm990(props: Props) {
   const { showPhoto, onNavigate } = { ...args, ...props }
+  const [activeService, setActiveService] = useState<number | null>(null)
 
   return (
     <div className="min-h-full bg-cream text-ink">
@@ -41,14 +43,35 @@ export default function NonprofitForm990(props: Props) {
 
       {/* What we handle */}
       <section className="border-t border-navy/10 bg-white/60">
-        <div className="mx-auto grid max-w-[1320px] gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:py-28">
+        <div className="mx-auto grid max-w-[1320px] gap-8 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[1fr_2fr] lg:gap-16 lg:py-28">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <h2 className="font-serif text-4xl font-semibold tracking-tight text-navy sm:text-[44px]">
               What we handle, start to finish
             </h2>
           </div>
 
-          <ol className="border-t border-navy/15">
+          <ol className="border-t border-navy/15 lg:hidden">
+            {SERVICES.map((s, i) => (
+              <li key={s.title} className="border-b border-navy/15">
+                <button
+                  type="button"
+                  aria-expanded={activeService === i}
+                  aria-controls={`service-detail-${i}`}
+                  onClick={() => setActiveService(activeService === i ? null : i)}
+                  className="flex w-full items-start gap-3 py-4 text-left text-navy"
+                >
+                  <span className="w-8 shrink-0 pt-0.5 font-serif text-base text-[#718a70]">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="min-w-0 flex-1 text-base font-semibold leading-snug">{s.title}</span>
+                  <ChevronDown aria-hidden="true" className={`mt-0.5 h-5 w-5 shrink-0 transition-transform ${activeService === i ? 'rotate-180' : ''}`} />
+                </button>
+                <div id={`service-detail-${i}`} hidden={activeService !== i} className="pb-5 pl-11 pr-4">
+                  {s.strength && <span className="mb-2 inline-block rounded-full bg-sage-soft px-2.5 py-0.5 text-xs font-medium text-navy">A real strength of ours</span>}
+                  <p className="leading-relaxed text-ink/80">{s.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <ol className="hidden border-t border-navy/15 lg:block">
             {SERVICES.map((s, i) => (
               <li key={s.title} className="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-navy/15 py-6 sm:grid-cols-[3rem_1fr]">
                 <span className="pt-0.5 font-serif text-lg text-sage">{String(i + 1).padStart(2, '0')}</span>
