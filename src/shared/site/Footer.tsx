@@ -67,6 +67,13 @@ export function Footer({ onNavigate }: { onNavigate?: (to: PageKey) => void }) {
               </a>
             </li>
             <li className="flex items-start gap-2.5">
+              <Mail aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-sage" />
+              <span className="min-w-0">
+                <span className="block text-xs text-sage">General inquiries</span>
+                <a href={`mailto:${CONTACT.general}`} className="break-all hover:text-cream">{CONTACT.general}</a>
+              </span>
+            </li>
+            <li className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sage" />
               <span>
                 Mailing address
