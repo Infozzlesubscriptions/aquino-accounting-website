@@ -1,5 +1,5 @@
-import React, { useState } from 'react'
-import { ArrowUpRight, Lock } from 'lucide-react'
+import React, { useRef, useState } from 'react'
+import { ArrowUpRight, Lock, Pause, Play, RotateCcw, RotateCw } from 'lucide-react'
 
 import { Header } from '../shared/site/Header'
 import { Footer } from '../shared/site/Footer'
@@ -11,6 +11,19 @@ type Props = Partial<typeof args> & { onNavigate?: (to: PageKey) => void }
 
 export default function Home(props: Props) {
   const { videoSrc, flagReviewerNames, onNavigate } = { ...args, ...props }
+  const luzVideoRef = useRef<HTMLVideoElement>(null)
+  const [luzVideoPlaying, setLuzVideoPlaying] = useState(false)
+  const toggleLuzVideo = () => {
+    const video = luzVideoRef.current
+    if (!video) return
+    if (video.paused) void video.play()
+    else video.pause()
+  }
+  const seekLuzVideo = (seconds: number) => {
+    const video = luzVideoRef.current
+    if (!video) return
+    video.currentTime = Math.max(0, Math.min(video.duration || 0, video.currentTime + seconds))
+  }
 
   return (
     <div className="min-h-full bg-cream text-ink">
@@ -26,15 +39,43 @@ export default function Home(props: Props) {
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy/65">About the founder</p>
           <div className="mt-7 grid items-start gap-7 sm:mt-10 sm:gap-10 lg:mt-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <div className="lg:sticky lg:top-28 lg:self-start">
-              <video
-                controls
-                playsInline
-                preload="metadata"
-                poster="/images/luz-aquino-darezzi.png"
-                aria-label="Meet Luz Aquino-Darezzi"
-                src="/videos/aquino-accounting-luz.mp4"
-                className="mx-auto h-auto w-full max-w-[550px] rounded-[28px]"
-              />
+              <div className="relative mx-auto max-w-[550px]">
+                <video
+                  ref={luzVideoRef}
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster="/images/luz-aquino-darezzi.png"
+                  aria-label="Meet Luz Aquino-Darezzi"
+                  src="/videos/aquino-accounting-luz.mp4"
+                  onPlay={() => setLuzVideoPlaying(true)}
+                  onPause={() => setLuzVideoPlaying(false)}
+                  className="h-auto w-full rounded-[28px]"
+                />
+                {!luzVideoPlaying && (
+                  <button
+                    type="button"
+                    aria-label="Play Luz's introduction video"
+                    onClick={toggleLuzVideo}
+                    className="absolute left-1/2 top-[45%] flex h-18 w-18 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-navy/85 text-white shadow-lg backdrop-blur-sm transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blush"
+                  >
+                    <Play aria-hidden="true" className="ml-1 h-8 w-8 fill-current" />
+                  </button>
+                )}
+                <div className="absolute bottom-14 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/25 bg-navy/85 px-3 py-1.5 text-white shadow-lg backdrop-blur-sm">
+                  <button type="button" onClick={() => seekLuzVideo(-10)} aria-label="Rewind 10 seconds" className="relative flex h-10 w-10 items-center justify-center rounded-full hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                    <RotateCcw aria-hidden="true" className="h-5 w-5" />
+                    <span aria-hidden="true" className="absolute mt-0.5 text-[8px] font-bold">10</span>
+                  </button>
+                  <button type="button" onClick={toggleLuzVideo} aria-label={luzVideoPlaying ? 'Pause video' : 'Play video'} className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                    {luzVideoPlaying ? <Pause aria-hidden="true" className="h-5 w-5 fill-current" /> : <Play aria-hidden="true" className="ml-0.5 h-5 w-5 fill-current" />}
+                  </button>
+                  <button type="button" onClick={() => seekLuzVideo(10)} aria-label="Forward 10 seconds" className="relative flex h-10 w-10 items-center justify-center rounded-full hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                    <RotateCw aria-hidden="true" className="h-5 w-5" />
+                    <span aria-hidden="true" className="absolute mt-0.5 text-[8px] font-bold">10</span>
+                  </button>
+                </div>
+              </div>
             </div>
             <div>
               <h2 id="about-heading" className="font-serif text-4xl font-semibold tracking-tight text-navy sm:text-[48px]">Meet your accountant</h2>
