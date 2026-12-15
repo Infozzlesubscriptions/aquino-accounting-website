@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ChevronDown, Facebook, Instagram, Linkedin } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 
 import { LetsChat } from './LetsChat'
 import { CONTACT, PageKey, SERVICES, SOCIAL } from './site'
@@ -17,6 +17,7 @@ type Props = {
 
 export function MobileMenu({ onClose, onHome, onNavigate, onSection }: Props) {
   const [servicesOpen, setServicesOpen] = useState(false)
+  const reduceMotion = useReducedMotion()
   const menuRef = useRef<HTMLDivElement>(null)
   const homeRef = useRef<HTMLButtonElement>(null)
 
@@ -89,23 +90,33 @@ export function MobileMenu({ onClose, onHome, onNavigate, onSection }: Props) {
             aria-controls="mobile-services"
             className="flex min-h-16 w-full items-center justify-between border-b border-navy/10 px-6 text-left text-sm font-semibold uppercase tracking-[0.1em] hover:bg-sage-soft/60 sm:px-8"
           >
-            Services <ChevronDown aria-hidden="true" className={`h-5 w-5 transition-transform ${servicesOpen ? 'rotate-180' : ''}`} />
+            Services <ChevronDown aria-hidden="true" className={`h-5 w-5 transition-transform duration-300 ${servicesOpen ? 'rotate-180' : ''}`} />
           </button>
-          {servicesOpen && (
-            <div id="mobile-services" className="bg-sage-soft/40">
-              {SERVICES.map((service) => (
-                <button
-                  key={service.key}
-                  onClick={() => onNavigate(service.key)}
-                  disabled={!service.ready}
-                  className="flex min-h-14 w-full items-center justify-between gap-4 border-b border-navy/10 px-8 py-3 text-left text-sm text-navy disabled:opacity-50 sm:px-12"
-                >
-                  {service.name}
-                  {!service.ready && <span className="shrink-0 text-xs">Coming soon</span>}
-                </button>
-              ))}
-            </div>
-          )}
+          <AnimatePresence initial={false}>
+            {servicesOpen && (
+              <motion.div
+                id="mobile-services"
+                key="services"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={reduceMotion ? { duration: 0 } : { duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                className="overflow-hidden bg-sage-soft/40"
+              >
+                {SERVICES.map((service) => (
+                  <button
+                    key={service.key}
+                    onClick={() => onNavigate(service.key)}
+                    disabled={!service.ready}
+                    className="flex min-h-14 w-full items-center justify-between gap-4 border-b border-navy/10 px-8 py-3 text-left text-sm text-navy disabled:opacity-50 sm:px-12"
+                  >
+                    {service.name}
+                    {!service.ready && <span className="shrink-0 text-xs">Coming soon</span>}
+                  </button>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
           <button onClick={() => onSection('about')} className="flex min-h-16 w-full items-center border-b border-navy/10 px-6 text-left text-sm font-semibold uppercase tracking-[0.1em] hover:bg-sage-soft/60 sm:px-8">About</button>
           <button onClick={() => onSection('team')} className="flex min-h-16 w-full items-center border-b border-navy/10 px-6 text-left text-sm font-semibold uppercase tracking-[0.1em] hover:bg-sage-soft/60 sm:px-8">Meet the team</button>
           <button onClick={() => onSection('contact')} className="flex min-h-16 w-full items-center px-6 text-left text-sm font-semibold uppercase tracking-[0.1em] hover:bg-sage-soft/60 sm:px-8">Contact</button>
