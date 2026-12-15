@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { ArrowUpRight, Lock, Pause, Play, RotateCcw, RotateCw } from 'lucide-react'
+import { ArrowUpRight, Lock, Pause, Play } from 'lucide-react'
 
 import { Header } from '../shared/site/Header'
 import { Footer } from '../shared/site/Footer'
@@ -57,22 +57,20 @@ export default function Home(props: Props) {
                     type="button"
                     aria-label="Play Luz's introduction video"
                     onClick={toggleLuzVideo}
-                    className="absolute left-1/2 top-[45%] flex h-18 w-18 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-navy/85 text-white shadow-lg backdrop-blur-sm transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blush"
+                    className="absolute left-1/2 top-[45%] flex h-18 w-18 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/60 bg-navy/45 text-white shadow-lg backdrop-blur-sm transition-transform hover:scale-110 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blush"
                   >
                     <Play aria-hidden="true" className="ml-1 h-8 w-8 fill-current" />
                   </button>
                 )}
-                <div className="absolute bottom-14 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/25 bg-navy/85 px-3 py-1.5 text-white shadow-lg backdrop-blur-sm">
-                  <button type="button" onClick={() => seekLuzVideo(-10)} aria-label="Rewind 10 seconds" className="relative flex h-10 w-10 items-center justify-center rounded-full hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                    <RotateCcw aria-hidden="true" className="h-5 w-5" />
-                    <span aria-hidden="true" className="absolute mt-0.5 text-[8px] font-bold">10</span>
+                <div className="absolute bottom-14 left-1/2 flex -translate-x-1/2 items-center gap-4 text-white drop-shadow-[0_2px_5px_rgba(0,0,0,0.85)]">
+                  <button type="button" onClick={() => seekLuzVideo(-10)} aria-label="Rewind 10 seconds" className="flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                    <SkipTenIcon direction="back" />
                   </button>
-                  <button type="button" onClick={toggleLuzVideo} aria-label={luzVideoPlaying ? 'Pause video' : 'Play video'} className="flex h-10 w-10 items-center justify-center rounded-full hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                    {luzVideoPlaying ? <Pause aria-hidden="true" className="h-5 w-5 fill-current" /> : <Play aria-hidden="true" className="ml-0.5 h-5 w-5 fill-current" />}
+                  <button type="button" onClick={toggleLuzVideo} aria-label={luzVideoPlaying ? 'Pause video' : 'Play video'} className="flex h-12 w-12 items-center justify-center rounded-full bg-white/25 backdrop-blur-sm transition-colors hover:bg-white/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                    {luzVideoPlaying ? <Pause aria-hidden="true" className="h-6 w-6 fill-current" /> : <Play aria-hidden="true" className="ml-0.5 h-6 w-6 fill-current" />}
                   </button>
-                  <button type="button" onClick={() => seekLuzVideo(10)} aria-label="Forward 10 seconds" className="relative flex h-10 w-10 items-center justify-center rounded-full hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-                    <RotateCw aria-hidden="true" className="h-5 w-5" />
-                    <span aria-hidden="true" className="absolute mt-0.5 text-[8px] font-bold">10</span>
+                  <button type="button" onClick={() => seekLuzVideo(10)} aria-label="Forward 10 seconds" className="flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                    <SkipTenIcon direction="forward" />
                   </button>
                 </div>
               </div>
@@ -285,6 +283,18 @@ function ServiceCard({ tile, index, onNavigate, onMouseEnter, onFocus, className
         <div className="relative z-10 flex h-full flex-col p-7 sm:p-8">{content}</div>
       )}
     </li>
+  )
+}
+
+function SkipTenIcon({ direction }: { direction: 'back' | 'forward' }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 32 32" className="h-8 w-8 fill-none stroke-current stroke-[2.5]">
+      <g transform={direction === 'back' ? 'translate(32 0) scale(-1 1)' : undefined}>
+        <path strokeLinecap="round" d="M24.5 10.5A10.5 10.5 0 1 0 26.5 17" />
+        <path strokeLinecap="round" strokeLinejoin="round" d="M20.5 10.5h4.5V6" />
+      </g>
+      <text x="16" y="20" textAnchor="middle" className="fill-current stroke-none text-[11px] font-bold">10</text>
+    </svg>
   )
 }
 
