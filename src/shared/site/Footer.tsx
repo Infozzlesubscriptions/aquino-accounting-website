@@ -17,9 +17,7 @@ export function Footer({ onNavigate }: { onNavigate?: (to: PageKey) => void }) {
     <footer className="bg-navy text-cream">
       <div className="mx-auto grid max-w-[1320px] gap-8 px-5 py-12 sm:gap-12 sm:px-8 sm:py-16 md:grid-cols-[1.3fr_1fr_1fr]">
         <div className="space-y-5">
-          <div className="inline-block rounded-xl bg-cream px-5 py-4">
-            <img src={LOGO_NAVY} alt="Aquino Accounting" className="h-9 w-auto" />
-          </div>
+          <img src={LOGO_NAVY} alt="Aquino Accounting" className="h-14 w-auto brightness-0 invert" />
           <p className="font-serif text-xl text-cream">{CONTACT.tagline}</p>
           <p className="max-w-xs text-sm leading-relaxed text-cream/70">
             Fully remote. Serving clients all throughout the US. Hablamos español.
