@@ -33,7 +33,7 @@ export default function Home(props: Props) {
               />
             </div>
             <div>
-              <h2 id="about-heading" className="font-serif text-4xl font-semibold tracking-tight text-navy sm:text-[48px]">Meet Luz</h2>
+              <h2 id="about-heading" className="font-serif text-4xl font-semibold tracking-tight text-navy sm:text-[48px]">Meet your accountant</h2>
               <div className="mt-5 max-w-[50ch] space-y-4 text-[16px] leading-[1.7] text-ink/85 sm:mt-6 sm:space-y-5 sm:text-[17px] sm:leading-[1.85]">
                 <p>Hi, I’m Luz Aquino-Darezzi, owner of Aquino Accounting &amp; Advising Inc and an IRS-Licensed Enrolled Agent. We are a small boutique, family-led accounting and tax firm serving individuals, small businesses and nonprofit organizations.</p>
                 <p>As a business owner myself, I understand how much you juggle, and how valuable it is to have someone you trust helping you make sense of the numbers. I built this firm to offer thoughtful, personalized support that goes beyond completing reports and filing returns.</p>
