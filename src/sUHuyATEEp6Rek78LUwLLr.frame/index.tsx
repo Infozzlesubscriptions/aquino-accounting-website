@@ -26,9 +26,13 @@ export default function Home(props: Props) {
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy/65">About the founder</p>
           <div className="mt-7 grid items-start gap-7 sm:mt-10 sm:gap-10 lg:mt-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <div className="lg:sticky lg:top-28 lg:self-start">
-              <img
-                src="/images/luz-aquino-darezzi.png"
-                alt="Luz Aquino-Darezzi, owner of Aquino Accounting & Advising"
+              <video
+                controls
+                playsInline
+                preload="metadata"
+                poster="/images/luz-aquino-darezzi.png"
+                aria-label="Meet Luz Aquino-Darezzi"
+                src="/videos/aquino-accounting-luz.mp4"
                 className="mx-auto h-auto w-full max-w-[550px] rounded-[28px]"
               />
             </div>
