@@ -31,8 +31,8 @@ export default function Home(props: Props) {
       <section id="about" aria-labelledby="about-heading" className="relative isolate overflow-clip bg-cream px-5 py-14 sm:px-8 sm:py-20 lg:py-28">
         <div aria-hidden="true" className="pointer-events-none absolute -right-56 -top-48 -z-10 h-[560px] w-[560px] rounded-full bg-sage/10" />
         <div className="mx-auto max-w-[1320px]">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy/65">About the founder</p>
-          <div className="mt-7 grid items-start gap-7 sm:mt-10 sm:gap-10 lg:mt-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy/65 lg:hidden">About the founder</p>
+          <div className="mt-7 grid items-start gap-7 sm:mt-10 sm:gap-10 lg:mt-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <div className="lg:sticky lg:top-28 lg:self-start">
               <div className="luz-video-card group relative mx-auto max-w-[550px]">
                 <video
@@ -59,7 +59,8 @@ export default function Home(props: Props) {
                 )}
               </div>
             </div>
-            <div>
+            <div className="relative">
+              <p className="hidden text-xs font-semibold uppercase tracking-[0.18em] text-navy/65 lg:absolute lg:bottom-full lg:mb-16 lg:block">About the founder</p>
               <h2 id="about-heading" className="font-serif text-4xl font-semibold tracking-tight text-navy sm:text-[48px]">Meet your accountant</h2>
               <div className="mt-5 max-w-[50ch] space-y-4 text-[16px] leading-[1.7] text-ink/85 sm:mt-6 sm:space-y-5 sm:text-[17px] sm:leading-[1.85]">
                 <p>Hi, I’m Luz Aquino-Darezzi, owner of Aquino Accounting &amp; Advising Inc and an IRS-Licensed Enrolled Agent. We are a small boutique, family-led accounting and tax firm serving individuals, small businesses and nonprofit organizations.</p>
