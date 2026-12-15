@@ -49,7 +49,7 @@ export function HeroVideo({ videoSrc }: { videoSrc: string }) {
           <p className="hero-lede mt-6 max-w-xl text-lg leading-relaxed text-cream/90 sm:text-xl">
             Bookkeeping, payroll, tax, and advisory for nonprofits and small businesses across the US.
           </p>
-          <p lang="es" className="mt-4 max-w-xl text-base leading-relaxed text-cream/90 sm:text-lg">
+          <p lang="es" className="mt-4 max-w-xl text-base italic leading-relaxed text-cream/90 sm:text-lg">
             Atendemos a organizaciones sin fines de lucro en todo el país, con el mismo cuidado en español.
           </p>
         </div>
