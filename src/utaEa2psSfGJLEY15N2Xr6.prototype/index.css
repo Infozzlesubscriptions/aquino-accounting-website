@@ -48,6 +48,11 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--color-blush); o
 .service-tile {
   position: relative;
 }
+@media (min-width: 1024px) {
+  .luz-video-card {
+    max-width: min(550px, calc((100svh - 150px) * 0.912));
+  }
+}
 .service-tile-media { transition: transform 750ms cubic-bezier(.22,1,.36,1); }
 .service-tile:hover .service-tile-media,
 .service-tile:focus-within .service-tile-media { transform: scale(1.06); }
