@@ -33,8 +33,8 @@ export default function NonprofitForm990(props: Props) {
           </div>
           {showPhoto && (
             <img
-              src="/images/nonprofit-preview.jpg"
-              alt="Two people reviewing financial documents together"
+              src="/images/nonprofit-form-990-workspace.png"
+              alt="Accountant working with a calculator and Form 990 on a laptop"
               className="aspect-[4/3] w-full rounded-2xl border-[6px] border-tan object-cover"
             />
           )}
