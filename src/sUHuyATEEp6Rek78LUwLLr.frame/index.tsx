@@ -106,8 +106,10 @@ export default function Home(props: Props) {
           <p className="mt-6 text-center text-sm text-cream/75 lg:hidden">Swipe to meet the team →</p>
           <ul aria-label="Team members, scroll horizontally" tabIndex={0} className="horizontal-cards mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-2 touch-pan-x lg:mt-14 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:pb-0">
             {TEAM.map((person) => (
-              <li key={person.name} className="flex min-h-[300px] shrink-0 basis-[82%] snap-start flex-col items-center justify-center rounded-[28px] border border-navy/10 bg-cream px-6 py-6 text-center shadow-[0_16px_34px_rgba(22,50,74,0.06)] sm:basis-[45%] lg:min-h-[320px] lg:shrink lg:basis-auto lg:py-10">
-                <img src={person.image} alt={`Photo of ${person.name}`} loading="lazy" decoding="async" className={`h-28 w-28 rounded-full border-4 border-sage-soft object-cover ${person.photoPosition ?? ''}`} />
+              <li key={person.name} className="flex min-h-[350px] shrink-0 basis-[82%] snap-start flex-col items-center justify-center rounded-[28px] border border-navy/10 bg-cream px-6 py-6 text-center shadow-[0_16px_34px_rgba(22,50,74,0.06)] sm:basis-[45%] lg:min-h-[380px] lg:shrink lg:basis-auto lg:py-10">
+                <span className="block h-36 w-36 shrink-0 overflow-hidden rounded-full border-4 border-sage-soft sm:h-40 sm:w-40">
+                  <img src={person.image} alt={`Photo of ${person.name}`} loading="lazy" decoding="async" className={`h-full w-full object-cover ${person.photoPosition ?? ''}`} />
+                </span>
                 <h3 className="mt-4 font-serif text-2xl font-semibold text-navy lg:mt-6">{person.name}</h3>
                 <p className="mt-3 max-w-[28ch] whitespace-pre-line text-sm leading-relaxed text-ink/70">{person.role}</p>
                 <span aria-hidden="true" className="mt-4 h-[3px] w-10 rounded-full bg-sage lg:mt-6" />
@@ -354,7 +356,7 @@ const TILES: { key: PageKey; title: string; image: string }[] = [
 ]
 
 const TEAM = [
-  { name: 'Andrew Darezzi', image: '/images/andrew-desk-edited.webp', photoPosition: 'object-[75%_35%]', role: 'Automation Solutions Lead,\nleads our cybersecurity' },
+  { name: 'Andrew Darezzi', image: '/images/andrew-desk-edited.webp', photoPosition: 'origin-[70%_35%] scale-[1.25] object-[100%_35%]', role: 'Automation Solutions Lead,\nleads our cybersecurity' },
   { name: 'Rebeca Lopez', image: '/images/rebeca-lopez-portrait.jpg', role: 'Bookkeeping & Tax' },
   { name: 'Chris Perez', image: '/images/chris-perez-portrait.jpg', role: 'Automation & Accounting Assistant' },
 ]
