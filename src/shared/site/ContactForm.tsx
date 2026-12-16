@@ -26,7 +26,7 @@ export function ContactForm() {
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy/65">Get in touch</p>
           <h2 id="contact-heading" className="mt-4 font-serif text-4xl font-semibold tracking-tight text-navy sm:text-[48px]">
-            Let's start a conversation.
+            Let's Talk
           </h2>
           <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/80">
             Tell us a little about what you need, and we'll take it from there.

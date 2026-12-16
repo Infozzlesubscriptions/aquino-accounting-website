@@ -61,16 +61,11 @@ export function Footer({ onNavigate }: { onNavigate?: (to: PageKey) => void }) {
                 <Phone className="h-4 w-4 text-sage" /> {CONTACT.phoneDisplay}
               </a>
             </li>
-            <li>
-              <a href={`mailto:${CONTACT.email}`} className="flex items-center gap-2.5 break-all hover:text-cream">
-                <Mail className="h-4 w-4 shrink-0 text-sage" /> {CONTACT.email}
-              </a>
-            </li>
             <li className="flex items-start gap-2.5">
               <Mail aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-sage" />
               <span className="min-w-0">
                 <span className="block">General inquiries</span>
-                <a href={`mailto:${CONTACT.general}`} className="break-all hover:text-cream">{CONTACT.general}</a>
+                <a href={`mailto:${CONTACT.email}`} className="break-all hover:text-cream">{CONTACT.email}</a>
               </span>
             </li>
             <li className="flex items-start gap-2.5">

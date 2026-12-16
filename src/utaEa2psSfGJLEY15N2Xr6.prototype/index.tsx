@@ -9,7 +9,7 @@ import { SERVICES } from '../shared/site/site'
 const HOME = 'sUHuyATEEp6Rek78LUwLLr'
 const NONPROFIT = 'oHRsmx2pNdmmiAQcFXrG6g'
 
-/** Pages built so far. The other five service pages join here as their copy arrives. */
+/** Pages built so far. Other service pages join here as their copy arrives. */
 const FRAMES: Partial<Record<PageKey, string>> = {
   home: HOME,
   nonprofit: NONPROFIT,

@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Lock, Play } from 'lucide-react'
 
 import { Header } from '../shared/site/Header'
@@ -14,6 +14,16 @@ export default function Home(props: Props) {
   const { videoSrc, flagReviewerNames, onNavigate } = { ...args, ...props }
   const luzVideoRef = useRef<HTMLVideoElement>(null)
   const [luzVideoPlaying, setLuzVideoPlaying] = useState(false)
+  const [showLuzControls, setShowLuzControls] = useState(false)
+  useEffect(() => {
+    const video = luzVideoRef.current
+    if (!video) return
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.1) video.pause()
+    }, { threshold: 0.1 })
+    observer.observe(video)
+    return () => observer.disconnect()
+  }, [])
   const toggleLuzVideo = () => {
     const video = luzVideoRef.current
     if (!video) return
@@ -35,13 +45,22 @@ export default function Home(props: Props) {
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy/65 lg:hidden">About the founder</p>
           <div className="mt-7 grid items-start gap-7 sm:mt-10 sm:gap-10 lg:mt-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <div className="lg:sticky lg:top-28 lg:self-start">
-              <div className="luz-video-card group relative mx-auto max-w-[550px]">
+              <div
+                className="luz-video-card relative mx-auto max-w-[550px]"
+                onPointerEnter={(event) => { if (event.pointerType !== 'touch') setShowLuzControls(true) }}
+                onPointerLeave={(event) => { if (event.pointerType !== 'touch') setShowLuzControls(false) }}
+                onPointerDown={(event) => { if (event.pointerType === 'touch') setShowLuzControls(true) }}
+                onFocusCapture={() => setShowLuzControls(true)}
+                onBlurCapture={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget) && !event.currentTarget.matches(':hover')) setShowLuzControls(false)
+                }}
+              >
                 <video
                   ref={luzVideoRef}
-                  controls
+                  controls={showLuzControls}
                   playsInline
                   preload="metadata"
-                  poster="/images/luz-video-poster.png"
+                  poster="/images/founder-thumbnail.png"
                   aria-label="Meet Luz Aquino-Darezzi"
                   src="/videos/aquino-accounting-luz.mp4"
                   onPlay={() => setLuzVideoPlaying(true)}
@@ -53,7 +72,7 @@ export default function Home(props: Props) {
                     type="button"
                     aria-label="Play Luz's introduction video"
                     onClick={toggleLuzVideo}
-                    className="absolute left-1/2 top-1/2 flex h-18 w-18 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white/90 bg-black/35 text-white opacity-0 shadow-[0_2px_12px_rgba(0,0,0,0.2)] transition-[opacity,transform] duration-200 group-hover:opacity-100 hover:scale-110 focus-visible:opacity-100 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blush max-lg:opacity-100 [@media(hover:none)]:opacity-100"
+                    className="absolute left-1/2 top-1/2 flex h-18 w-18 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white/90 bg-black/35 text-white shadow-[0_2px_12px_rgba(0,0,0,0.2)] transition-transform duration-200 hover:scale-110 focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blush"
                   >
                     <Play aria-hidden="true" className="ml-1 h-8 w-8 fill-current" />
                   </button>
@@ -76,7 +95,7 @@ export default function Home(props: Props) {
         </div>
       </section>
 
-      {/* Team: portraits will be added once real photos are supplied. */}
+      {/* Team */}
       <section id="team" aria-labelledby="team-heading" className="relative isolate overflow-hidden bg-navy px-5 py-14 sm:px-8 sm:py-20 lg:py-28">
         <div aria-hidden="true" className="pointer-events-none absolute -right-56 -top-56 -z-10 h-[560px] w-[560px] rounded-full bg-sage/10" />
         <div className="mx-auto max-w-[1320px]">
@@ -87,8 +106,8 @@ export default function Home(props: Props) {
           <p className="mt-6 text-center text-sm text-cream/75 lg:hidden">Swipe to meet the team →</p>
           <ul aria-label="Team members, scroll horizontally" tabIndex={0} className="horizontal-cards mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-2 touch-pan-x lg:mt-14 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:pb-0">
             {TEAM.map((person) => (
-              <li key={person.name} className="flex min-h-[220px] shrink-0 basis-[82%] snap-start flex-col items-center justify-center rounded-[28px] border border-navy/10 bg-cream px-6 py-6 text-center shadow-[0_16px_34px_rgba(22,50,74,0.06)] sm:basis-[45%] lg:min-h-[250px] lg:shrink lg:basis-auto lg:py-10">
-                <span aria-hidden="true" className="flex h-16 w-16 items-center justify-center rounded-full bg-sage-soft font-serif text-xl font-semibold text-navy">{person.initials}</span>
+              <li key={person.name} className="flex min-h-[300px] shrink-0 basis-[82%] snap-start flex-col items-center justify-center rounded-[28px] border border-navy/10 bg-cream px-6 py-6 text-center shadow-[0_16px_34px_rgba(22,50,74,0.06)] sm:basis-[45%] lg:min-h-[320px] lg:shrink lg:basis-auto lg:py-10">
+                <img src={person.image} alt={`Photo of ${person.name}`} loading="lazy" decoding="async" className={`h-28 w-28 rounded-full border-4 border-sage-soft object-cover ${person.photoPosition ?? ''}`} />
                 <h3 className="mt-4 font-serif text-2xl font-semibold text-navy lg:mt-6">{person.name}</h3>
                 <p className="mt-3 max-w-[28ch] whitespace-pre-line text-sm leading-relaxed text-ink/70">{person.role}</p>
                 <span aria-hidden="true" className="mt-4 h-[3px] w-10 rounded-full bg-sage lg:mt-6" />
@@ -111,7 +130,7 @@ export default function Home(props: Props) {
               </h2>
             </div>
             <p className="max-w-md text-lg leading-relaxed text-ink/80">
-              A small team, custom packages, and a finance partner who knows your name.
+              A small team, custom packages, and a finance partner that supports your mission and work.
             </p>
           </div>
 
@@ -130,7 +149,7 @@ export default function Home(props: Props) {
             </ul>
           </div>
           <div className="hidden lg:mt-14 lg:block lg:space-y-5">
-            {[TILES.slice(0, 3), TILES.slice(3)].map((row, rowIndex) => (
+            {[TILES.slice(0, 3), TILES.slice(3, 6), TILES.slice(6)].map((row, rowIndex) => (
               <ServiceRow key={rowIndex} row={row} rowIndex={rowIndex} onNavigate={onNavigate} />
             ))}
           </div>
@@ -160,8 +179,8 @@ export default function Home(props: Props) {
         <div className="relative mx-auto max-w-[1320px] px-5 py-14 sm:px-8 sm:py-20 lg:py-28">
           <Feature
             reverse
-            image="/images/business-preview.jpg"
-            alt="Small business owner reviewing financial information"
+            image="/images/tailored-to-your-business-consultation.jpg"
+            alt="A healthcare professional discussing a document with a client"
             title="Tailored to your business"
             link="Bookkeeping"
             onLink={() => onNavigate?.('bookkeeping')}
@@ -330,12 +349,14 @@ const TILES: { key: PageKey; title: string; image: string }[] = [
   { key: 'payroll', title: 'Payroll Services', image: '/images/service-payroll.jpg' },
   { key: 'advisory', title: 'Advisory & Fractional CFO', image: '/images/service-advisory.jpg' },
   { key: 'automation', title: 'Process Optimization and AI Automation', image: '/images/service-automation.jpg' },
+  { key: 'audit', title: 'Audit Prep', image: '/images/service-audit-prep.jpg' },
+  { key: 'irs', title: 'IRS Representation', image: '/images/service-irs-representation.jpg' },
 ]
 
 const TEAM = [
-  { name: 'Andrew Darezzi', initials: 'AD', role: 'Automation Solutions Lead,\nleads our cybersecurity' },
-  { name: 'Rebeca Lopez', initials: 'RL', role: 'Bookkeeping & Tax' },
-  { name: 'Chris Perez', initials: 'CP', role: 'Automation & Accounting Assistant' },
+  { name: 'Andrew Darezzi', image: '/images/andrew-desk-edited.webp', photoPosition: 'object-[75%_35%]', role: 'Automation Solutions Lead,\nleads our cybersecurity' },
+  { name: 'Rebeca Lopez', image: '/images/rebeca-lopez-portrait.jpg', role: 'Bookkeeping & Tax' },
+  { name: 'Chris Perez', image: '/images/chris-perez-portrait.jpg', role: 'Automation & Accounting Assistant' },
 ]
 
 const REVIEWS = [
