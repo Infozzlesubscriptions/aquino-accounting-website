@@ -29,7 +29,7 @@ export function HeroVideo({ videoSrc }: { videoSrc: string }) {
         <video
           ref={ref}
           src={videoSrc}
-          poster="/images/cozy-home-office-hero.png"
+          poster="/images/lucie-hero-mural.webp"
           autoPlay
           muted
           loop
@@ -37,7 +37,7 @@ export function HeroVideo({ videoSrc }: { videoSrc: string }) {
           className="absolute inset-0 -z-10 h-full w-full object-cover"
         />
       ) : (
-        <img src="/images/cozy-home-office-hero.png" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover object-[40%_center] lg:translate-x-[5%] lg:scale-[1.14] lg:object-center" />
+        <img src="/images/lucie-hero-mural.webp" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover object-[60%_center] lg:object-center" />
       )}
       <div className="absolute inset-0 -z-10 bg-navy/60" />
 
