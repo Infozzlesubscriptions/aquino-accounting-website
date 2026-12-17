@@ -1,5 +1,5 @@
-/** The real Microsoft Bookings URL has not been provided. Never guess it. */
-export const BOOKINGS_URL = ''
+/** Client-provided Microsoft Bookings URL. */
+export const BOOKINGS_URL = 'https://bookings.cloud.microsoft/book/AquinoAccountingAdvisingInc@aquino-accounting.com/'
 
 export const LOGO_NAVY = '/aquino-logo-NAVY.png'
 

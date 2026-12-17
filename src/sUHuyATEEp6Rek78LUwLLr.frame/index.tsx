@@ -14,6 +14,7 @@ export default function Home(props: Props) {
   const { videoSrc, flagReviewerNames, onNavigate } = { ...args, ...props }
   const luzVideoRef = useRef<HTMLVideoElement>(null)
   const [luzVideoPlaying, setLuzVideoPlaying] = useState(false)
+  const [luzVideoStarted, setLuzVideoStarted] = useState(false)
   const [showLuzControls, setShowLuzControls] = useState(false)
   useEffect(() => {
     const video = luzVideoRef.current
@@ -57,16 +58,27 @@ export default function Home(props: Props) {
               >
                 <video
                   ref={luzVideoRef}
-                  controls={showLuzControls}
+                  controls={luzVideoStarted && showLuzControls}
                   playsInline
                   preload="metadata"
-                  poster="/images/founder-thumbnail.png"
+                  poster="/images/welcome-video-poster-cropped.jpg"
                   aria-label="Meet Luz Aquino-Darezzi"
                   src="/videos/aquino-accounting-luz.mp4"
-                  onPlay={() => setLuzVideoPlaying(true)}
+                  onPlay={() => {
+                    setLuzVideoStarted(true)
+                    setLuzVideoPlaying(true)
+                  }}
                   onPause={() => setLuzVideoPlaying(false)}
                   className="h-auto w-full rounded-2xl"
                 />
+                {!luzVideoStarted && (
+                  <img
+                    src="/images/welcome-video-poster-cropped.jpg"
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 h-full w-full rounded-2xl object-cover"
+                  />
+                )}
                 {!luzVideoPlaying && (
                   <button
                     type="button"
@@ -181,8 +193,9 @@ export default function Home(props: Props) {
         <div className="relative mx-auto max-w-[1320px] px-5 py-14 sm:px-8 sm:py-20 lg:py-28">
           <Feature
             reverse
-            image="/images/tailored-to-your-business-consultation.jpg"
-            alt="A healthcare professional discussing a document with a client"
+            image="/images/construction-imagery.jpg"
+            alt="Construction professionals reviewing plans at a worksite"
+            imagePosition="100% center"
             title="Tailored to your business"
             link="Bookkeeping"
             onLink={() => onNavigate?.('bookkeeping')}
@@ -306,6 +319,7 @@ export const argTypes = {
 function Feature({
   image,
   alt,
+  imagePosition,
   title,
   link,
   onLink,
@@ -316,6 +330,7 @@ function Feature({
 }: {
   image: string
   alt: string
+  imagePosition?: string
   title: string
   link: string
   onLink: () => void
@@ -327,7 +342,7 @@ function Feature({
   return (
     <div className="grid items-center gap-7 sm:gap-10 md:grid-cols-2 lg:gap-20">
       <div className={reverse ? 'md:order-2' : ''}>
-         <img src={image} alt={alt} className="aspect-[4/3] w-full rounded-2xl border-[6px] border-tan object-cover" />
+          <img src={image} alt={alt} style={{ objectPosition: imagePosition }} className="aspect-[4/3] w-full rounded-2xl border-[6px] border-tan object-cover" />
       </div>
       <div className={reverse ? 'md:order-1' : ''}>
          <h2 className={`font-serif text-4xl font-semibold tracking-tight ${dark ? 'text-cream' : 'text-navy'}`}>{title}</h2>
@@ -356,40 +371,45 @@ const TILES: { key: PageKey; title: string; image: string }[] = [
 ]
 
 const TEAM = [
-  { name: 'Andrew Darezzi', image: '/images/andrew-desk-edited.webp', photoPosition: 'origin-[70%_35%] scale-[1.25] object-[100%_35%]', role: 'Automation Solutions Lead,\nleads our cybersecurity' },
+  { name: 'Andrew Darezzi', image: '/images/andrew-headshot-new.png', photoPosition: 'object-[center_25%]', role: 'Automation Solutions Lead,\nleads our cybersecurity' },
   { name: 'Rebeca Lopez', image: '/images/rebeca-lopez-portrait.jpg', role: 'Bookkeeping & Tax' },
   { name: 'Chris Perez', image: '/images/chris-perez-portrait.jpg', role: 'Automation & Accounting Assistant' },
 ]
 
 const REVIEWS = [
   {
-    name: 'Dane Washington',
-    confirmed: true,
-    text: 'I truly appreciate Aquino Accounting for providing us with not only great financial service, but for guiding us with some of the best financial advice. I manage two non profits and Aquino Accounting has been pivotal in helping us develop a sound financial picture for both businesses.',
-  },
-  {
-    name: 'John Habak',
-    confirmed: true,
-    text: 'I had the pleasure of working with Luz when our company needed urgent accounting support to close the books across several of our entities. Luz was able to step in, ramp up very quickly and manage the accounting processes for the businesses with no interruptions.',
-  },
-  {
     name: 'Vernon Jones Jr.',
     confirmed: true,
+    business: 'FaithBridge',
+    organizationType: 'Nonprofit' as const,
     text: 'In all of my endeavors, from education to nonprofit work, I trust Aquino Accounting. Aquino Accounting helps me, not only with the day to day, but anticipates future needs and has me ready for critical filings, audits, and board meetings.',
   },
   {
-    name: 'Victoria Polite',
+    name: 'Peter White',
     confirmed: true,
-    text: 'Worked with Luz in the past, to be exact, she taught me everything I know about accounting as this was my first time working as an accountant. She was patient, helpful, but at the same time not micro-managing.',
+    business: 'Herbitual',
+    organizationType: 'For-profit' as const,
+    text: "Luz and the team at Aquino Accounting are a dream to work with. They offer prompt personalized service and take the stress out of running a small business by doing all the heavy lifting. They're always available to answer questions and keep me on top of my finances. I couldn't do it without them.",
   },
   {
-    name: 'Ed Alemany',
+    name: 'John Habbouch',
     confirmed: true,
-    text: 'Aquino Accounting has a way of turning complex data and intimidating actuals, and turning them into digestible, teachable moments. The ability to not only drive, but to guide through the intricacies of personal finance and potential future endeavors is unprecedented.',
+    business: 'SuperOrdinary USA',
+    organizationType: 'For-profit' as const,
+    text: 'I had the pleasure of working with Luz when our company needed urgent accounting support to close the books across several of our entities. Luz was able to step in, ramp up very quickly and manage the accounting processes for the businesses with no interruptions.',
   },
   {
-    name: 'Micheal B',
+    name: 'Dane Washington',
     confirmed: true,
-    text: 'Luz is the consummate professional. You can rely on her full heartedly for any accounting needs. She will go above and beyond for you, and when you think beyond is over, she keeps going. Just give her a shot and you will see. 5 stars all across the board.',
+    business: 'Kids Above Everything and Park Hill Pirates',
+    organizationType: 'Nonprofit' as const,
+    text: 'I truly appreciate Aquino Accounting for providing us with not only great financial service, but for guiding us with some of the best financial advice. I manage two non profits and Aquino Accounting has been pivotal in helping us develop a sound financial picture for both businesses.',
+  },
+  {
+    name: 'Laura Easley',
+    confirmed: true,
+    business: 'Regen',
+    organizationType: 'For-profit' as const,
+    text: "I can't say enough good things about working with Luz and Aquino Accounting and highly recommend this firm. Luz is absolutely the one you want in your corner if you run a small business or nonprofit; she is knowledgeable and cares about the success of your business.",
   },
 ]

@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Star } from 'lucide-react'
 
-type Review = { name: string; confirmed: boolean; text: string }
+type Review = { name: string; confirmed: boolean; text: string; business?: string; organizationType?: 'Nonprofit' | 'For-profit' }
 
 const AVATAR_TONES = ['bg-navy', 'bg-[#f47b12]', 'bg-[#0097a7]', 'bg-[#3c5662]', 'bg-[#ec9e48]', 'bg-[#66848c]', 'bg-[#176a95]']
 const EASE = [0.23, 1, 0.32, 1] as const
@@ -92,6 +92,11 @@ function Card({ review, index, center, flagNames }: { review: Review; index: num
         </span>
       </figcaption>
       <blockquote className="mt-8 text-[15px] leading-[1.75] text-navy/85 sm:text-base">{review.text}</blockquote>
+      {review.business && (
+        <p className="mt-5 text-sm font-semibold leading-relaxed text-navy">
+          {review.business}{review.organizationType && <span className="font-normal text-navy/70"> · {review.organizationType}</span>}
+        </p>
+      )}
       <span className="mt-auto flex items-center gap-3 pt-8 text-base text-navy/70">
         <span aria-hidden="true" className="google-g font-sans text-3xl font-bold leading-none">G</span>
         Google Reviews

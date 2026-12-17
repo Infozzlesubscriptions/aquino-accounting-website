@@ -29,7 +29,7 @@ export function HeroVideo({ videoSrc }: { videoSrc: string }) {
         <video
           ref={ref}
           src={videoSrc}
-          poster="/images/lucie-hero-mural.webp"
+          poster="/images/andrew-desk-edited.webp"
           autoPlay
           muted
           loop
@@ -37,14 +37,14 @@ export function HeroVideo({ videoSrc }: { videoSrc: string }) {
           className="absolute inset-0 -z-10 h-full w-full object-cover"
         />
       ) : (
-        <img src="/images/lucie-hero-mural.webp" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover object-[60%_center] lg:object-center" />
+        <img src="/images/andrew-desk-edited.webp" alt="" className="absolute inset-0 -z-10 h-full w-full object-cover object-[72%_center] lg:object-center" />
       )}
-      <div className="absolute inset-0 -z-10 bg-navy/60" />
+      <div className="absolute inset-0 -z-10 bg-navy/75 lg:bg-transparent lg:bg-gradient-to-r lg:from-navy/95 lg:via-navy/85 lg:to-navy/15" />
 
       <div className="hero-content mx-auto w-full max-w-[1320px] px-5 py-8 sm:px-8 sm:py-10">
         <div className="max-w-2xl">
           <h1 className="hero-headline font-serif text-[46px] font-semibold leading-[1.04] tracking-tight text-cream sm:text-[62px] lg:text-[74px]">
-            The finance partner<br className="hidden sm:block" />{' '}for your mission.
+            Your Dedicated<br className="hidden sm:block" />{' '}Finance Partner.
           </h1>
           <p className="hero-lede mt-6 max-w-xl text-lg leading-relaxed text-cream/90 sm:text-xl">
             Bookkeeping, payroll, tax, and advisory for nonprofits and small businesses, serving clients all throughout the US.
