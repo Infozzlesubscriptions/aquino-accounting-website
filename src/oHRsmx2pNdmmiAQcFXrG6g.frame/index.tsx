@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, Star } from 'lucide-react'
 
 import { Header } from '../shared/site/Header'
 import { Footer } from '../shared/site/Footer'
@@ -113,6 +113,37 @@ export default function NonprofitForm990(props: Props) {
           <h2 className="font-serif text-3xl font-semibold text-navy">How it starts</h2>
           <p className="mt-4 text-lg leading-relaxed text-ink/80">
             Book a discovery call. We look at where your books stand, your filing deadlines, and what your board and funders need. Then you get a custom package built around your organization, with a clear price before we start.
+          </p>
+        </div>
+      </section>
+
+      {/* Nonprofit client testimonials */}
+      <section aria-labelledby="nonprofit-reviews-heading" className="border-y border-navy/10 bg-white/60">
+        <div className="mx-auto max-w-[1320px] px-5 py-16 sm:px-8 sm:py-20">
+          <h2 id="nonprofit-reviews-heading" className="text-center font-serif text-3xl font-semibold text-navy sm:text-4xl">
+            What nonprofit clients say
+          </h2>
+          <figure className="mx-auto mt-10 max-w-4xl text-center">
+            <div className="flex justify-center gap-1 text-blush" aria-label="5 out of 5 stars">
+              {[0, 1, 2, 3, 4].map((index) => <Star key={index} aria-hidden="true" className="h-5 w-5 fill-current" />)}
+            </div>
+            <blockquote className="mt-6 font-serif text-xl italic leading-relaxed text-navy sm:text-[27px]">
+              “In all of my endeavors, from education to nonprofit work, I trust Aquino Accounting. Aquino Accounting helps me, not only with the day to day, but anticipates future needs and has me ready for critical filings, audits, and board meetings.”
+            </blockquote>
+            <figcaption className="mt-6 text-sm leading-relaxed text-ink/70 sm:text-base">
+              Vernon Jones Jr. · FaithBridge · Nonprofit · Google Reviews
+            </figcaption>
+          </figure>
+          <figure className="mx-auto mt-10 max-w-2xl rounded-2xl border border-navy/10 bg-cream p-6 sm:p-8">
+            <blockquote className="font-serif text-lg italic leading-relaxed text-navy sm:text-xl">
+              “Aquino Accounting has been pivotal in helping us develop a sound financial picture for both businesses.”
+            </blockquote>
+            <figcaption className="mt-4 text-sm leading-relaxed text-ink/70">
+              Dane Washington · Kids Above Everything and Park Hill Pirates · Nonprofit · Google Reviews
+            </figcaption>
+          </figure>
+          <p className="mt-10 text-center text-sm font-semibold leading-relaxed text-navy sm:text-base">
+            Detail-oriented · Explains it clearly · Responsive · In your corner
           </p>
         </div>
       </section>
