@@ -114,6 +114,9 @@ export function MobileMenu({ onClose, onHome, onNavigate, onSection }: Props) {
                     {!service.ready && <span className="shrink-0 text-xs">Coming soon</span>}
                   </button>
                 ))}
+                <button onClick={() => onNavigate('spanish')} className="flex min-h-14 w-full items-center border-b border-navy/10 px-8 py-3 text-left text-sm text-navy sm:px-12">
+                  Servicios en español
+                </button>
               </motion.div>
             )}
           </AnimatePresence>

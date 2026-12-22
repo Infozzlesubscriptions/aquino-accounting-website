@@ -73,6 +73,11 @@ export function Header({ current, onNavigate }: Props) {
                         </button>
                       </li>
                     ))}
+                    <li className="mt-1 border-t border-navy/10 pt-1">
+                      <button onClick={() => go('spanish')} className="flex w-full rounded-lg px-3 py-2.5 text-left text-[15px] text-navy/85 hover:bg-sage-soft">
+                        Servicios en español
+                      </button>
+                    </li>
                   </ul>
                 </motion.div>
               )}

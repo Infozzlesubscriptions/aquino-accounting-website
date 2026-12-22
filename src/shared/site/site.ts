@@ -21,18 +21,21 @@ export type PageKey =
   | 'automation'
   | 'audit'
   | 'irs'
+  | 'spanish'
 
 /** Service labels and routes shared across the site. */
 export const SERVICES: { key: PageKey; name: string; path: string; ready: boolean }[] = [
   { key: 'nonprofit', name: 'Nonprofit Accounting & Form 990 Preparation', path: '/nonprofit-accounting-form-990/', ready: true },
-  { key: 'tax', name: 'Tax Preparation', path: '/tax-preparation/', ready: false },
-  { key: 'bookkeeping', name: 'Bookkeeping', path: '/bookkeeping/', ready: false },
-  { key: 'payroll', name: 'Payroll & Sales Tax', path: '/payroll-sales-tax/', ready: false },
-  { key: 'advisory', name: 'Advisory & Fractional CFO', path: '/advisory-fractional-cfo/', ready: false },
-  { key: 'automation', name: 'Accounting Automation', path: '/accounting-automation/', ready: false },
+  { key: 'tax', name: 'Tax Preparation', path: '/tax-preparation/', ready: true },
+  { key: 'bookkeeping', name: 'Bookkeeping', path: '/bookkeeping/', ready: true },
+  { key: 'payroll', name: 'Payroll & Sales Tax', path: '/payroll-sales-tax/', ready: true },
+  { key: 'advisory', name: 'Advisory & Fractional CFO', path: '/advisory-fractional-cfo/', ready: true },
+  { key: 'automation', name: 'Accounting Automation', path: '/accounting-automation/', ready: true },
   { key: 'audit', name: 'Audit Prep', path: '/audit-prep/', ready: false },
   { key: 'irs', name: 'IRS Representation', path: '/irs-representation/', ready: false },
 ]
+
+export const SPANISH_PATH = '/servicios-en-espanol/'
 
 export const SOCIAL = [
   { name: 'Facebook', href: 'https://www.facebook.com/AquinoAccounting/' },

@@ -20,7 +20,8 @@ export function Footer({ onNavigate }: { onNavigate?: (to: PageKey) => void }) {
           <img src={LOGO_NAVY} alt="Aquino Accounting" className="h-14 w-auto brightness-0 invert" />
           <p className="font-serif text-xl text-cream">{CONTACT.tagline}</p>
           <p className="max-w-xs text-sm leading-relaxed text-cream/70">
-            Fully remote. Serving clients all throughout the US. Hablamos español.
+            Fully remote. Serving clients all throughout the US.{' '}
+            <button onClick={() => onNavigate?.('spanish')} className="underline decoration-sage underline-offset-4 hover:text-cream">Hablamos español.</button>
           </p>
           <div className="flex gap-3">
             {SOCIAL.map((s) => {
@@ -50,6 +51,7 @@ export function Footer({ onNavigate }: { onNavigate?: (to: PageKey) => void }) {
                 </button>
               </li>
             ))}
+            <li><button onClick={() => onNavigate?.('spanish')} className="text-left text-cream/85 hover:text-cream">Servicios en español</button></li>
           </ul>
         </div>
 

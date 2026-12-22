@@ -199,7 +199,7 @@ export default function Home(props: Props) {
             title="Tailored to your business"
             link="Bookkeeping"
             onLink={() => onNavigate?.('bookkeeping')}
-            linkReady={false}
+            linkReady
           >
             The finance partner for your business, with the same care. Books, payroll, and taxes handled by people who know your business by name.
           </Feature>
