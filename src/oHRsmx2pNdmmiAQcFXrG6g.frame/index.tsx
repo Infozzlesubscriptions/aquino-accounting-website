@@ -112,7 +112,7 @@ export default function NonprofitForm990(props: Props) {
         <div className="md:border-l md:border-sage md:pl-14 lg:pl-20">
           <h2 className="font-serif text-3xl font-semibold text-navy">How it starts</h2>
           <p className="mt-4 text-lg leading-relaxed text-ink/80">
-            Book a discovery call. We look at where your books stand, your filing deadlines, and what your board and funders need. Then you get a custom package built around your organization, with a clear price before we start.
+            Book a discovery call. We look at where your books stand, your filing deadlines, and what your board and funders need. Then we put together a custom plan for your organization before we start.
           </p>
         </div>
       </section>
@@ -185,8 +185,8 @@ const SERVICES: { title: string; body: string; strength?: boolean }[] = [
   { title: 'Payroll services.', body: 'Staff paid correctly and on time through our provider partners, with the filings handled.' },
   { title: 'Financial reporting.', body: 'Clear statements your board can actually read, ready for every meeting.' },
   { title: 'Cash flow and budget versus actuals.', body: 'You see what is coming before it arrives, and where you stand against the budget you set.' },
-  { title: 'Financial review and cleanup.', body: 'A fresh set of expert eyes on your books: what is working, what is off, and what to fix first. Often the right first step before a grant application or a new fiscal year.' },
-  { title: 'Audit prep.', strength: true, body: 'A real strength of ours. When a funder or auditor asks, you walk in organized, with workpapers, support, and internal controls already in place.' },
+  { title: 'Financial review and QuickBooks cleanup.', body: 'We review and clean up your QuickBooks, correct the balances, and tie out bank reconciliations so your books are accurate and ready for reporting. Often the right first step before a grant application or a new fiscal year.' },
+  { title: 'Audit prep.', strength: true, body: 'We organize your books and records ahead of the audit and prepare the workpapers, support, and documentation auditors request, so the audit can go smoothly. We prepare you for the audit; we do not perform audits or issue audit opinions.' },
   { title: 'US GAAP-compliant financial statements.', body: 'Prepared the way funders, lenders, and auditors expect to see them.' },
-  { title: 'Tax and compliance, handled last because it builds on everything above.', body: 'Form 990, 990-EZ, and 990-N preparation and filing, state charitable registration renewals, and vendor 1099s, all done on time.' },
+  { title: 'Tax and compliance throughout the year.', body: 'We monitor compliance as we work in your books and raise issues when we find them, not at year end. We prepare and file the annual Form 990, 990-EZ, or 990-N, handle state charitable registration renewals, and prepare vendor 1099s on time.' },
 ]

@@ -371,9 +371,9 @@ const TILES: { key: PageKey; title: string; image: string }[] = [
 ]
 
 const TEAM = [
-  { name: 'Andrew Darezzi', image: '/images/andrew-headshot-new.png', photoPosition: 'object-[center_25%]', role: 'Automation Solutions Lead,\nleads our cybersecurity' },
-  { name: 'Rebeca Lopez', image: '/images/rebeca-lopez-portrait.jpg', role: 'Bookkeeping & Tax' },
-  { name: 'Chris Perez', image: '/images/chris-perez-portrait.jpg', role: 'Automation & Accounting Assistant' },
+  { name: 'Andrew Darezzi', image: '/images/andrew-headshot-new.png', photoPosition: 'object-[center_25%]', role: 'Cybersecurity and AI Automation Lead' },
+  { name: 'Rebeca Lopez', image: '/images/rebeca-lopez-portrait.jpg', role: 'Accounting and Tax' },
+  { name: 'Chris Perez', image: '/images/chris-perez-portrait.jpg', role: 'Automation and Bookkeeping' },
 ]
 
 const REVIEWS = [
