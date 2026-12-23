@@ -150,24 +150,14 @@ export default function Home(props: Props) {
 
           <div className="mt-10 lg:hidden">
             <h3 className="font-serif text-2xl font-semibold text-navy">Our services</h3>
-            <ul aria-label="All services" className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
-              {TILES.map((tile) => (
-                <li key={tile.key} className="flex min-h-20 items-center rounded-xl border border-navy/10 bg-white/75 px-3 py-3 text-sm font-semibold leading-snug text-navy shadow-sm sm:px-4 sm:text-[15px]">
-                  {tile.title}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="mt-9 lg:hidden">
-            <p className="mb-4 text-sm font-medium text-navy/70">Swipe to explore services →</p>
-            <ul aria-label="Services, scroll horizontally" tabIndex={0} className="horizontal-cards flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-4 touch-pan-x">
+            <ul aria-label="All services" className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
               {TILES.map((tile, index) => (
                 <ServiceCard
                   key={tile.key}
                   tile={tile}
                   index={index}
                   onNavigate={onNavigate}
-                  className="h-[330px] shrink-0 basis-[86%] snap-start sm:basis-[48%] md:basis-[42%]"
+                  compact
                 />
               ))}
             </ul>
@@ -279,38 +269,38 @@ function ServiceRow({ row, rowIndex, onNavigate }: { row: typeof TILES; rowIndex
   )
 }
 
-function ServiceCard({ tile, index, onNavigate, onMouseEnter, onFocus, className = '' }: {
+function ServiceCard({ tile, index, onNavigate, onMouseEnter, onFocus, compact = false }: {
   tile: typeof TILES[number]
   index: number
   onNavigate?: (to: PageKey) => void
   onMouseEnter?: () => void
   onFocus?: () => void
-  className?: string
+  compact?: boolean
 }) {
   const service = SERVICES.find((item) => item.key === tile.key)!
   const featured = tile.key === 'nonprofit'
   const content = (
     <>
       <div className="relative z-10 flex w-full items-start justify-between">
-        <span className="flex h-11 w-11 items-center justify-center rounded-full border border-cream/55 bg-navy/25 font-serif text-lg text-cream backdrop-blur-sm">{String(index + 1).padStart(2, '0')}</span>
-        {service.ready && <ArrowUpRight aria-hidden="true" className="h-6 w-6 transition-transform duration-200 group-hover:-translate-y-1 group-hover:translate-x-1" />}
+        <span className={`flex items-center justify-center rounded-full border border-cream/55 bg-navy/25 font-serif text-cream backdrop-blur-sm ${compact ? 'h-8 w-8 text-sm' : 'h-11 w-11 text-lg'}`}>{String(index + 1).padStart(2, '0')}</span>
+        {service.ready && <ArrowUpRight aria-hidden="true" className={`${compact ? 'h-4 w-4' : 'h-6 w-6'} transition-transform duration-200 group-hover:-translate-y-1 group-hover:translate-x-1`} />}
       </div>
-      <div className="relative z-10 mt-auto pt-12">
-        <h3 className={`font-serif font-semibold leading-[1.12] ${featured ? 'max-w-md text-[29px] sm:text-4xl' : 'text-[27px]'}`}>{tile.title}</h3>
-        {service.ready && <span className="mt-7 inline-flex border-b border-sage pb-1 text-sm font-semibold">Explore this service</span>}
+      <div className={`relative z-10 mt-auto ${compact ? 'pt-3' : 'pt-12'}`}>
+        <h3 className={`font-serif font-semibold leading-[1.12] ${compact ? 'text-[15px] sm:text-[17px] md:text-lg' : featured ? 'max-w-md text-[29px] sm:text-4xl' : 'text-[27px]'}`}>{tile.title}</h3>
+        {service.ready && !compact && <span className="mt-7 inline-flex border-b border-sage pb-1 text-sm font-semibold">Explore this service</span>}
       </div>
     </>
   )
   return (
-    <li onMouseEnter={onMouseEnter} onFocus={onFocus} className={`service-tile relative min-w-0 min-h-[270px] overflow-hidden rounded-2xl bg-navy text-cream ${className}`}>
+    <li onMouseEnter={onMouseEnter} onFocus={onFocus} className={`service-tile relative min-w-0 overflow-hidden rounded-2xl bg-navy text-cream ${compact ? 'min-h-[148px] sm:min-h-[176px] md:min-h-[196px]' : 'min-h-[270px]'}`}>
       <img src={tile.image} alt="" aria-hidden="true" className="service-tile-media pointer-events-none absolute inset-0 h-full w-full object-cover" />
       <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/95 via-navy/75 to-navy/45" />
       {service.ready ? (
-        <button onClick={() => onNavigate?.(tile.key)} className="group relative z-10 flex h-full w-full flex-col p-7 text-left sm:p-8">
+        <button onClick={() => onNavigate?.(tile.key)} className={`group relative z-10 flex h-full w-full flex-col text-left ${compact ? 'p-3 sm:p-4' : 'p-7 sm:p-8'}`}>
           {content}
         </button>
       ) : (
-        <div className="relative z-10 flex h-full flex-col p-7 sm:p-8">{content}</div>
+        <div className={`relative z-10 flex h-full flex-col ${compact ? 'p-3 sm:p-4' : 'p-7 sm:p-8'}`}>{content}</div>
       )}
     </li>
   )
