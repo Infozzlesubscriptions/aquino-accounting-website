@@ -63,10 +63,10 @@ export function ContactForm() {
             <textarea required name="message" rows={4} className={`mt-2 resize-y ${fieldClass}`} placeholder="How can we help?" />
           </label>
           <button type="submit" className="mx-auto mt-7 block min-h-12 w-full max-w-[360px] rounded-full bg-navy px-7 py-3.5 text-sm font-semibold text-cream transition-colors hover:bg-navy/85 lg:mx-0 lg:w-auto">
-            Open email draft
+            Submit
           </button>
           <p className="mt-4 text-sm leading-relaxed text-ink/65">
-            This opens your email app with your message filled in. Nothing is sent until you send the email.
+            Submitting opens your email app with your message filled in. Nothing is sent until you send the email.
           </p>
         </form>
       </div>

@@ -148,7 +148,17 @@ export default function Home(props: Props) {
             </p>
           </div>
 
-          <div className="mt-12 lg:hidden">
+          <div className="mt-10 lg:hidden">
+            <h3 className="font-serif text-2xl font-semibold text-navy">Our services</h3>
+            <ul aria-label="All services" className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
+              {TILES.map((tile) => (
+                <li key={tile.key} className="flex min-h-20 items-center rounded-xl border border-navy/10 bg-white/75 px-3 py-3 text-sm font-semibold leading-snug text-navy shadow-sm sm:px-4 sm:text-[15px]">
+                  {tile.title}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="mt-9 lg:hidden">
             <p className="mb-4 text-sm font-medium text-navy/70">Swipe to explore services →</p>
             <ul aria-label="Services, scroll horizontally" tabIndex={0} className="horizontal-cards flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-4 touch-pan-x">
               {TILES.map((tile, index) => (
@@ -409,7 +419,7 @@ const REVIEWS = [
     name: 'Laura Easley',
     confirmed: true,
     business: 'Regen',
-    organizationType: 'For-profit' as const,
+    organizationType: 'Nonprofit' as const,
     text: "I can't say enough good things about working with Luz and Aquino Accounting and highly recommend this firm. Luz is absolutely the one you want in your corner if you run a small business or nonprofit; she is knowledgeable and cares about the success of your business.",
   },
 ]
