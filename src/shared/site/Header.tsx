@@ -61,15 +61,13 @@ export function Header({ current, onNavigate }: Props) {
                   className="absolute left-1/2 top-full w-80 -translate-x-1/2 pt-3"
                 >
                   <ul className="rounded-xl border border-navy/10 bg-white p-2 shadow-lg shadow-navy/10">
-                    {SERVICES.map((s) => (
+                    {SERVICES.filter((s) => s.ready).map((s) => (
                       <li key={s.key}>
-                         <button
-                           onClick={() => s.ready && go(s.key)}
-                           disabled={!s.ready}
-                           className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-[15px] transition-colors duration-150 ${s.ready ? 'hover:bg-sage-soft' : 'cursor-not-allowed opacity-60'} ${current === s.key ? 'bg-sage-soft text-navy' : 'text-navy/85'}`}
+                        <button
+                            onClick={() => go(s.key)}
+                            className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-[15px] transition-colors duration-150 hover:bg-sage-soft ${current === s.key ? 'bg-sage-soft text-navy' : 'text-navy/85'}`}
                         >
                           {s.name}
-                          {!s.ready && <span className="text-xs font-normal text-muted">Coming soon</span>}
                         </button>
                       </li>
                     ))}

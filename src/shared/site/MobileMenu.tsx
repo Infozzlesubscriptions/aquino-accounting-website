@@ -103,15 +103,13 @@ export function MobileMenu({ onClose, onHome, onNavigate, onSection }: Props) {
                 transition={reduceMotion ? { duration: 0 } : { duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                 className="overflow-hidden bg-sage-soft/40"
               >
-                {SERVICES.map((service) => (
+                {SERVICES.filter((service) => service.ready).map((service) => (
                   <button
                     key={service.key}
                     onClick={() => onNavigate(service.key)}
-                    disabled={!service.ready}
-                    className="flex min-h-14 w-full items-center justify-between gap-4 border-b border-navy/10 px-8 py-3 text-left text-sm text-navy disabled:opacity-50 sm:px-12"
+                    className="flex min-h-14 w-full items-center justify-between gap-4 border-b border-navy/10 px-8 py-3 text-left text-sm text-navy sm:px-12"
                   >
                     {service.name}
-                    {!service.ready && <span className="shrink-0 text-xs">Coming soon</span>}
                   </button>
                 ))}
                 <button onClick={() => onNavigate('spanish')} className="flex min-h-14 w-full items-center border-b border-navy/10 px-8 py-3 text-left text-sm text-navy sm:px-12">

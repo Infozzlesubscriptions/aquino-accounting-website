@@ -43,11 +43,10 @@ export function Footer({ onNavigate }: { onNavigate?: (to: PageKey) => void }) {
         <div>
           <h3 className="mb-4 text-sm font-semibold text-sage">Services</h3>
           <ul className="space-y-2.5 text-[15px]">
-            {SERVICES.map((s) => (
+            {SERVICES.filter((s) => s.ready).map((s) => (
               <li key={s.key}>
-                 <button onClick={() => s.ready && onNavigate?.(s.key)} disabled={!s.ready} className="text-left text-cream/85 transition-colors duration-150 hover:text-cream disabled:cursor-not-allowed disabled:opacity-50">
-                   {s.name}
-                   {!s.ready && <span className="ml-2 text-xs">(coming soon)</span>}
+                 <button onClick={() => onNavigate?.(s.key)} className="text-left text-cream/85 transition-colors duration-150 hover:text-cream">
+                    {s.name}
                 </button>
               </li>
             ))}
