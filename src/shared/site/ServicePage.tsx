@@ -31,7 +31,7 @@ export function ServicePage({ pageKey, content, onNavigate }: {
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-ink/80">{content.introduction}</p>
           </div>
           {content.image && (
-            <img src={content.image} alt={content.imageAlt ?? ''} className={`aspect-[4/3] w-full rounded-2xl border-[6px] border-tan object-cover ${pageKey === 'tax' ? 'object-[center_70%]' : ''}`} />
+            <img src={content.image} alt={content.imageAlt ?? ''} className={`aspect-[4/3] w-full rounded-2xl border-[6px] border-tan object-cover ${pageKey === 'tax' ? 'object-[center_70%]' : pageKey === 'spanish' ? 'object-top' : ''}`} />
           )}
         </div>
       </section>

@@ -154,7 +154,7 @@ export const SERVICE_PAGES: Partial<Record<PageKey, ServicePageContent>> = {
     who: 'Individuos, dueños de pequeños negocios y organizaciones sin fines de lucro que prefieren hablar de sus finanzas en español, con un equipo que los entiende.',
     how: 'Reserve una llamada de descubrimiento. Revisamos su situación, sus fechas límite y lo que necesita, y le presentamos un plan a su medida antes de empezar.',
     quotes: [
-      { text: 'Muy buen manejo de las finanzas. Me ayudo bastante, super profesional y muy buen servicio al cliente.', name: 'Julio Martinez' },
+      { text: 'Muy buen manejo de las finanzas. Me ayudó bastante, super profesional y muy buen servicio al cliente.', name: 'Julio Martinez' },
     ],
     spanish: true,
   },
